@@ -18,6 +18,47 @@ Generate detailed feature specifications aligned with product roadmap and missio
 
 <process_flow>
 
+<step number="0.5" subagent="context-fetcher" name="determine_component">
+
+### Step 0.5: Determine Component
+
+Use the context-fetcher subagent to determine which component this spec is for and if it relates to a parent epic.
+
+<component_determination>
+  ASK user: "Which component is this spec for?"
+  OPTIONS: webapp | data | infra | [other-component-name]
+
+  STORE component name for use in folder path and spec header
+</component_determination>
+
+<epic_relationship>
+  ASK user: "Is this spec part of a larger epic? (optional)"
+
+  IF yes:
+    ASK for epic path or name
+    STORE epic reference for spec header
+  ELSE:
+    MARK as standalone spec
+</epic_relationship>
+
+<github_issue>
+  ASK user: "Is there a GitHub issue for this spec? (optional)"
+
+  IF yes:
+    REQUEST GitHub issue URL or number
+    STORE for spec header
+  ELSE:
+    SKIP github issue field
+</github_issue>
+
+<clarification>
+  IMPORTANT: All specs are component-level.
+  - Specs live in: [component]/.agent-os/specs/
+  - For cross-component features, create an epic instead
+</clarification>
+
+</step>
+
 <step number="1" subagent="context-fetcher" name="spec_initiation">
 
 ### Step 1: Spec Initiation
@@ -145,7 +186,10 @@ Use the file-creator subagent to create the file: .agent-os/specs/YYYY-MM-DD-spe
     # Spec Requirements Document
 
     > Spec: [SPEC_NAME]
+    > Component: [COMPONENT_NAME from Step 0.5]
     > Created: [CURRENT_DATE]
+    > Parent Epic: [EPIC_PATH] (optional, if provided in Step 0.5)
+    > GitHub Issue: [ISSUE_URL] (optional, if provided in Step 0.5)
   </header>
   <required_sections>
     - Overview

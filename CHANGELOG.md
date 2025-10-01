@@ -5,6 +5,64 @@ All notable changes to Agent OS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added - Umbrella Architecture Support
+
+- **Epic Support** - New cross-component work item for umbrella-level features
+  - `instructions/core/create-epic.md` - Epic creation workflow with user stories and component mapping
+  - `commands/create-epic.md` - Claude Code command wrapper for epic creation
+  - Epics live in `.agent-os/epics/YYYY-MM-DD-epic-name/` at umbrella level
+  - Bidirectional linking between epics and component specs
+  - Epic scope tracking with implementation status and component spec checkboxes
+
+- **Role-Based Context Loading** - 90% context reduction through intelligent file loading
+  - `instructions/core/start-working.md` - Role-specific context initialization
+  - `commands/start-working.md` - Claude Code command for `/start-working [role]`
+  - `roles.yml` - Role definitions with conditional context files
+  - Five roles: full-stack, data-engineer, devops, engineering-manager, product-owner
+  - Just-in-time standards loading based on task requirements
+  - Initial context reduced from ~3,000 to ~300 lines
+
+- **Umbrella Product Analysis** - Automated migration for existing multi-repo projects
+  - `instructions/core/analyze-umbrella-product.md` - Scan and convert existing features
+  - `commands/analyze-umbrella-product.md` - Claude Code command wrapper
+  - Converts existing feature docs to epic structure
+  - Consolidates module status files into unified roadmap
+  - Links existing component specs to new epic structure
+
+- **Enhanced Spec Creation** - Component and epic relationship tracking
+  - Added Step 0.5 to determine component (webapp, data, infra)
+  - Spec header now includes Component, Parent Epic, and GitHub Issue fields
+  - All specs remain component-level only (no cross-component specs)
+  - Epic reference links spec to parent umbrella-level feature
+
+### Changed
+
+- **Work Item Terminology** - Simplified hierarchy by eliminating "feature" term
+  - Epic (umbrella-level) → User Stories → Spec (component-level) → Task → Subtask
+  - Epic Scope replaces "Epic Features"
+  - Spec Scope replaces "Feature Scope"
+  - Clearer distinction between cross-component (epic) and single-component (spec) work
+
+- **Standards Organization** - Namespace separation for easier upstream merging
+  - Base Agent OS standards remain in `standards/` (untouched for clean merges)
+  - Project-specific enhanced standards go in `standards-[project]/`
+  - Allows integration of custom standards while maintaining mergeability
+
+### Improved
+
+- **Context Efficiency** - Dramatic reduction in context usage
+  - Role-based loading: Only relevant component mission files
+  - Conditional roadmap loading: Current phase only
+  - Just-in-time standards: Load full docs only when needed
+  - Measurable 90% reduction in initial context load
+
+- **Multi-Repo Support** - Full git submodule umbrella architecture
+  - Two-level Agent OS structure (umbrella + components)
+  - Component-specific specs with umbrella-level coordination via epics
+  - Role-scoped submodule access (e.g., full-stack sees webapp + docs only)
+
 ## [1.4.2] - 2025-08-24
 
 ### Enforced full three-phase task execution

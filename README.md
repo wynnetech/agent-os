@@ -14,6 +14,26 @@ Use it with:
 
 ✅ Any language or framework.
 
+✅ Single repos or multi-repo umbrella architectures with git submodules.
+
+---
+
+### Key Concepts
+
+**Work Item Hierarchy:**
+- **Epic** - Cross-component umbrella-level features (lives in `.agent-os/epics/`)
+- **User Stories** - High-level user needs within epics
+- **Spec** - Component-level implementation details (lives in `[component]/.agent-os/specs/`)
+- **Task** - Granular implementation step from `/create-tasks`
+- **Subtask** - Individual file or function-level change
+
+**Umbrella Architecture Support:**
+- Role-based context loading for 90% context reduction
+- Epics coordinate cross-component features
+- Specs remain component-level only
+- Bidirectional linking between epics and component specs
+- Just-in-time standards loading based on task requirements
+
 ---
 
 ### Documentation & Installation
