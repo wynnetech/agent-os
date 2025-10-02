@@ -8,4 +8,4 @@ argument-hint:
 Scan an existing umbrella repository with submodules, extract product information, and generate Agent OS structure including epics from existing features.
 
 Refer to the instructions located in this file:
-@.agent-os/instructions/core/analyze-umbrella-product.md
+@.apes-framework/instructions/core/analyze-umbrella-product.md

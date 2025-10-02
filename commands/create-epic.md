@@ -8,4 +8,4 @@ argument-hint: [epic description]
 Create a detailed cross-component epic with user stories, component mapping, and implementation tracking
 
 Refer to the instructions located in this file:
-@.agent-os/instructions/core/create-epic.md
+@.apes-framework/instructions/core/create-epic.md
