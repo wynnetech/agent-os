@@ -68,10 +68,11 @@ Total expected: ~295 lines
 READ in this exact order:
 1. @.agent-os/product/mission-lite.md
 2. @gridpulse-infra/.agent-os/product/mission-lite.md
-3. @.agent-os/product/roadmap.md (current phase only)
-4. @agent-os/standards-gridpulse/standards-lite.md
+3. @gridpulse-infra/README.md (Terraform setup, SOPS workflow, config structure)
+4. @.agent-os/product/roadmap.md (current phase only)
+5. @agent-os/standards-gridpulse/standards-lite.md
 
-Total expected: ~295 lines
+Total expected: ~450 lines
 ```
 
 **IF role == "engineering-manager":**
