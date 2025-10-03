@@ -143,5 +143,5 @@ docker manifest inspect ghcr.io/awynne/gridpulse-data/computation:latest
 
 **Questions?** Contact infrastructure team or refer to:
 - [Full Container Deployment Guide](./container-deployment.md)
-- [Architecture Documentation](../../product/architecture/arch-006-containers.md)
+- [Architecture Documentation](../../product/architecture/2025-10-02-infra-arch-containers.md)
 - [GitHub Container Registry Setup](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)

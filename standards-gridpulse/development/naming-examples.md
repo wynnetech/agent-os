@@ -188,14 +188,14 @@ gridpulse-data/docs/research/
 **Before date-based naming:**
 ```
 # ADRs (sequential numbers):
-adr-001-ecs-fargate-orchestration.md
-adr-008-fck-nat-community-solution.md
-adr-009-microservice-data-separation.md
+2025-01-16-infra-adr-ecs-fargate.md
+2025-09-17-infra-adr-fck-nat.md
+2025-09-22-product-adr-microservice-separation.md
 
 # Architecture (sequential numbers):
-arch-001-overview.md
-arch-012-cloudflare-tunnel.md
-arch-015-microservice-data-separation.md
+2025-10-01-product-arch-overview.md
+2025-10-02-infra-arch-cloudflare-tunnel.md
+2025-09-22-product-arch-microservice-separation.md
 
 # Specs (module prefix + number):
 WEBAPP-001.md
@@ -263,7 +263,7 @@ gridpulse-project/
 │   └── architecture/
 │       ├── 2024-10-03-product-arch-system-overview.md
 │       ├── 2024-09-15-product-arch-data-flow.md
-│       └── arch-001-overview.md (legacy)
+│       └── 2025-10-01-product-arch-overview.md (legacy)
 ├── gridpulse-infra/
 │   ├── .apes/
 │   │   └── specs/

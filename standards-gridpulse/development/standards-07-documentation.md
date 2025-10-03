@@ -11,8 +11,8 @@ This document consolidates all documentation standards for the GridPulse project
 GridPulse uses a distributed repository structure where architectural decisions and documentation are spread across multiple repos (umbrella, gridpulse-webapp, gridpulse-data, gridpulse-infra). Sequential numbering (e.g., `adr-001`, `arch-012`) creates conflicts:
 
 **Example conflict:**
-- Umbrella repo has: `adr-009-microservice-data-separation.md`
-- Infra repo has: `adr-008-fck-nat-community-solution.md`
+- Umbrella repo has: `2025-09-22-product-adr-microservice-separation.md`
+- Infra repo has: `2025-09-17-infra-adr-fck-nat.md`
 - Which decision came first? Hard to tell without checking dates inside files
 - Moving docs between repos breaks the numbering sequence
 
@@ -143,8 +143,8 @@ INFRA-008-cloudflare-tunnel.md
 2024-10-01-webapp-arch-routing-strategy.md
 
 # Legacy format (existing docs):
-arch-001-overview.md
-arch-012-cloudflare-tunnel.md
+2025-10-01-product-arch-overview.md
+2025-10-02-infra-arch-cloudflare-tunnel.md
 ```
 
 **Location:**
@@ -185,7 +185,7 @@ arch-012-cloudflare-tunnel.md
 
 # Legacy format (existing docs):
 adr-001-use-postgresql-for-persistence.md
-adr-009-microservice-data-separation.md
+2025-09-22-product-adr-microservice-separation.md
 ```
 
 **Location:**
@@ -591,7 +591,7 @@ gridpulse-docs/
 ├── product/
 │   ├── architecture/          # System architecture
 │   │   ├── README.md
-│   │   ├── arch-001-overview.md
+│   │   ├── 2025-10-01-product-arch-overview.md
 │   │   └── ...
 │   ├── adr/                   # Architecture Decision Records
 │   │   ├── README.md
@@ -689,7 +689,7 @@ Evaluated Redis, in-memory, and database caching strategies...
 ```markdown
 ## Dependencies
 - DATA-015: EIA Data Ingestion Service (in gridpulse-data module)
-- See [arch-014-performance.md](../../gridpulse-docs/product/architecture/arch-014-performance.md) for caching architecture
+- See [2025-10-02-infra-arch-performance.md](../../gridpulse-docs/product/architecture/2025-10-02-infra-arch-performance.md) for caching architecture
 ```
 
 ## Related Standards
