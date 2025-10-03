@@ -4,6 +4,67 @@
 
 This document consolidates all documentation standards for the GridPulse project, establishing clear conventions for file naming, content structure, lifecycle management, and quality requirements. Following these standards ensures consistency, discoverability, and maintainability across all modules.
 
+## Distributed Repository Naming Strategy
+
+### The Problem with Sequential Numbering
+
+GridPulse uses a distributed repository structure where architectural decisions and documentation are spread across multiple repos (umbrella, gridpulse-webapp, gridpulse-data, gridpulse-infra). Sequential numbering (e.g., `adr-001`, `arch-012`) creates conflicts:
+
+**Example conflict:**
+- Umbrella repo has: `adr-009-microservice-data-separation.md`
+- Infra repo has: `adr-008-fck-nat-community-solution.md`
+- Which decision came first? Hard to tell without checking dates inside files
+- Moving docs between repos breaks the numbering sequence
+
+### The Solution: Date-Based Naming
+
+**Standard Format:** `yyyy-mm-dd-[component-]doctype-kebab-name[.md|/]`
+
+**Components:**
+1. **Date** (`yyyy-mm-dd`): Creation/decision date - provides chronological context
+2. **Component** (optional): `infra`, `webapp`, `data`, `product` - shows ownership
+3. **Doctype**: `adr`, `arch`, `spec`, `epic`, `research` - document type
+4. **Name**: Descriptive kebab-case name
+
+**When to include component prefix:**
+- ✅ **Include** for distributed docs: ADRs, Architecture docs (may be referenced cross-repo)
+- ❌ **Omit** for repo-specific docs: Specs, Epics (always stay in their repo)
+
+**Benefits:**
+- **No conflicts**: Dates are unique identifiers across all repos
+- **Chronological ordering**: Natural sort shows evolution of decisions
+- **Component ownership**: Prefix clarifies which module owns the doc
+- **Migration friendly**: Legacy docs coexist via symlinks
+
+**Examples:**
+```
+# Distributed docs (include component):
+2024-10-03-infra-adr-cloudflare-tunnel.md
+2024-09-22-product-arch-microservice-separation.md
+2024-09-17-infra-adr-fck-nat-community-solution.md
+
+# Repo-specific docs (omit component):
+gridpulse-webapp/.apes/specs/2024-10-03-ecs-deployment/spec.md
+.apes/epics/2025-10-01-daily-pulse/epic.md
+```
+
+### Migration Strategy
+
+**Phase 1: Adoption (Current)**
+- All new ADRs and Architecture docs use date-based format
+- Legacy docs remain as-is with their sequential numbers
+- No breaking changes to existing references
+
+**Phase 2: Coexistence**
+- Create symlinks when legacy docs need new names
+- README indexes list both old and new names
+- Example: `adr-008-fck-nat.md` → symlink to `2025-09-17-infra-adr-fck-nat.md`
+
+**Phase 3: Gradual Update**
+- Update cross-references opportunistically (when touching files anyway)
+- Maintain backward compatibility via symlinks
+- No forced migration required
+
 ## File Naming Conventions
 
 ### Specifications
@@ -64,43 +125,84 @@ INFRA-008-cloudflare-tunnel.md
 
 ### Architecture Documents
 
-**Format:** `arch-###-topic-name.md`
+**Legacy Format (Being Phased Out):** `arch-###-topic-name.md`
+
+**New Format (Preferred):** `yyyy-mm-dd-[component-]arch-topic-name.md`
 
 **Rules:**
-- Three-digit sequential numbering
+- Date in yyyy-mm-dd format (document creation date)
+- Optional component prefix for distributed docs (infra, webapp, data, product)
 - Descriptive topic in kebab-case
 - Focus on system-level concerns
 
 **Examples:**
 ```
+# New format (preferred):
+2024-10-03-infra-arch-cloudflare-tunnel.md
+2024-09-22-product-arch-microservice-separation.md
+2024-10-01-webapp-arch-routing-strategy.md
+
+# Legacy format (existing docs):
 arch-001-overview.md
-arch-002-services.md
-arch-015-microservice-data-separation.md
+arch-012-cloudflare-tunnel.md
 ```
 
-**Location:** `gridpulse-docs/product/architecture/`
+**Location:**
+- Project-wide: `docs/architecture/` (umbrella repo)
+- Component-specific: `{module}/docs/architecture/`
 
-**Why:** Architecture docs are project-wide, not module-specific. Sequential numbering with descriptive names enables both ordered reading and direct topic access.
+**Why:**
+- **Date-based ordering**: Shows chronological evolution of architectural decisions
+- **No number conflicts**: Each date+component combination is unique across repos
+- **Component ownership**: Prefix clarifies which module the architecture document belongs to
+- **Sortable**: Natural chronological sort in file listings
+
+**Migration Strategy:**
+- All new architecture docs use new format
+- Legacy docs remain as-is with symlinks when needed
+- README indexes reference both old and new formats
 
 **See also:** [standards-06-architecture.md](./standards-06-architecture.md) for structure and content requirements.
 
 ### Architecture Decision Records (ADRs)
 
-**Format:** `adr-###-decision-title.md`
+**Legacy Format (Being Phased Out):** `adr-###-decision-title.md`
+
+**New Format (Preferred):** `yyyy-mm-dd-[component-]adr-decision-title.md`
 
 **Rules:**
-- Three-digit sequential numbering
+- Date in yyyy-mm-dd format (decision date)
+- Optional component prefix for distributed docs (infra, webapp, data, product)
 - Decision title in kebab-case
 - Captures significant architectural choices
 
 **Examples:**
 ```
+# New format (preferred):
+2024-10-03-infra-adr-cloudflare-tunnel.md
+2024-09-22-webapp-adr-microservice-separation.md
+2024-09-17-infra-adr-fck-nat-community-solution.md
+
+# Legacy format (existing docs):
 adr-001-use-postgresql-for-persistence.md
 adr-009-microservice-data-separation.md
-adr-015-cloudflare-tunnel-ingress.md
 ```
 
-**Location:** `gridpulse-docs/product/adr/`
+**Location:**
+- Project-wide: `docs/adr/` (umbrella repo)
+- Component-specific: `{module}/docs/adr/`
+
+**Why:**
+- **Date-based ordering**: Decisions naturally sort by when they were made
+- **No number conflicts**: Eliminates sequential numbering issues across distributed repos
+- **Component ownership**: Prefix shows which module owns the decision
+- **Historical context**: Date provides immediate context for when decision was made
+
+**Migration Strategy:**
+- All new ADRs use new format
+- Legacy ADRs remain as-is with symlinks when needed
+- README indexes maintain both old and new references
+- Cross-references gradually updated (low priority)
 
 **See also:** [standards-05-adr.md](./standards-05-adr.md) for ADR format and when to create them.
 
