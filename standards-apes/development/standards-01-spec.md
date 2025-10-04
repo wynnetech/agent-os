@@ -192,8 +192,8 @@ Documentation follows a natural lifecycle from planning to operations:
 1. **📋 Research/Planning Phase** → Spec Technical Approach section
 2. **🔄 In Progress Phase** → Keep updating spec with implementation details
 3. **✅ Completed Phase** → Migrate documentation to appropriate locations:
-   - Architecture decisions → `gridpulse-docs/product/architecture/`
-   - Technical standards → `gridpulse-docs/standards/tech/`
+   - Architecture decisions → `{product}-docs/product/architecture/`
+   - Technical standards → `{product}-docs/standards/tech/`
    - Module implementation → `{module}/docs/`
    - Operational procedures → `{module}/docs/runbooks/`
 
@@ -240,25 +240,25 @@ The documentation lifecycle ensures that knowledge flows properly between teams 
 
 #### Container Strategy (Current Example)
 1. **DevOps** documents container registry approach in infra spec
-2. **After completion** → Architecture doc in `gridpulse-docs/product/architecture/`
+2. **After completion** → Architecture doc in `{product}-docs/product/architecture/`
 3. **Webapp/Data teams** reference this when setting up their container builds
 4. **Cross-reference**: Each team's container build workflows link back to architecture doc
 
 #### API Integration Example
 1. **Data team** designs new analytics API in data spec
-2. **After completion** → API standard in `gridpulse-docs/standards/tech/`
+2. **After completion** → API standard in `{product}-docs/standards/tech/`
 3. **Webapp team** references standard when implementing frontend integration
 4. **Cross-reference**: Frontend implementation spec links to API standard
 
 #### Database Schema Changes Example
 1. **Data team** adds new tables in data spec
-2. **After completion** → Schema documentation in `gridpulse-docs/product/architecture/`
+2. **After completion** → Schema documentation in `{product}-docs/product/architecture/`
 3. **Webapp team** updates application models referencing architecture doc
 4. **DevOps team** updates backup procedures referencing schema docs
 
 ### Documentation Deliverables by Team
 
-#### Full Stack Developer (gridpulse-webapp)
+#### Full Stack Developer ({product}-webapp)
 ```markdown
 - **Documentation Deliverables**:
   - During: Update webapp spec with UI/API implementation details
@@ -267,7 +267,7 @@ The documentation lifecycle ensures that knowledge flows properly between teams 
   - After: User workflow documentation (if new user-facing features)
 ```
 
-#### Data Engineer (gridpulse-data)
+#### Data Engineer ({product}-data)
 ```markdown
 - **Documentation Deliverables**:
   - During: Update data spec with pipeline implementation details
@@ -276,7 +276,7 @@ The documentation lifecycle ensures that knowledge flows properly between teams 
   - After: Performance benchmarks (if optimization work)
 ```
 
-#### DevOps Engineer (gridpulse-infra)
+#### DevOps Engineer ({product}-infra)
 ```markdown
 - **Documentation Deliverables**:
   - During: Update infra spec with deployment details
@@ -309,7 +309,7 @@ When your spec affects other teams:
 - **Documentation Deliverables**:
   - During: Update spec with implementation details
   - After: [Standard module docs]
-  - After: **Cross-Team**: Container build guide (gridpulse-docs/standards/tech/tech-04-containers.md)
+  - After: **Cross-Team**: Container build guide ({product}-docs/standards/tech/tech-04-containers.md)
   - After: **Cross-Team**: Notify webapp/data teams via GitHub issues about new container requirements
 ```
 

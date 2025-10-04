@@ -44,6 +44,6 @@ Technology-specific implementation guidelines:
 ## Standards vs Project Documentation
 
 - **Standards** (this directory): Universal methodologies that work across any project
-- **Project docs** (`../product/`): GridPulse-specific implementation details
+- **Project docs** (`../product/`): {Product}-specific implementation details
 
 This separation allows these standards to be extracted and reused in other projects while keeping project-specific details contained.

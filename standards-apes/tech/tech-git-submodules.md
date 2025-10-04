@@ -4,12 +4,12 @@
 
 ### Quick Start by Role
 
-The GridPulse project uses role-based module initialization. Most developers should NOT clone all submodules.
+The {Product} project uses role-based module initialization. Most developers should NOT clone all submodules.
 
 ```bash
 # Step 1: Clone the umbrella project (without submodules)
-git clone https://github.com/awynne/gridpulse-project.git
-cd gridpulse-project
+git clone https://github.com/awynne/{product}-project.git
+cd {product}-project
 
 # Step 2: Run the setup script with your role
 ./scripts/setup-developer.sh [role]
@@ -29,16 +29,16 @@ If you prefer manual setup over the script:
 
 ```bash
 # Full Stack Developer
-git submodule update --init gridpulse-webapp gridpulse-docs
+git submodule update --init {product}-webapp {product}-docs
 
 # Data Engineer/Scientist
-git submodule update --init gridpulse-data gridpulse-docs
+git submodule update --init {product}-data {product}-docs
 
 # DevOps Engineer
-git submodule update --init gridpulse-infra gridpulse-docs
+git submodule update --init {product}-infra {product}-docs
 
 # Engineering Manager
-git submodule update --init gridpulse-docs
+git submodule update --init {product}-docs
 
 # Product Owner
 git submodule update --init --recursive  # All modules

@@ -7,25 +7,25 @@
 #### Prerequisites
 - [ ] GitHub Personal Access Token with `write:packages` permission
 - [ ] Docker installed and running
-- [ ] Access to `gridpulse-webapp` repository
+- [ ] Access to `{product}-webapp` repository
 
 #### Steps
 ```bash
 # 1. Login to GitHub Container Registry
-echo $GITHUB_PAT | docker login ghcr.io -u awynne --password-stdin
+echo $GITHUB_PAT | docker login ghcr.io -u {github-username} --password-stdin
 
 # 2. Navigate to webapp repository
-cd gridpulse-webapp
+cd {product}-webapp
 
 # 3. Build the image
-docker build -t ghcr.io/awynne/gridpulse-webapp:latest .
+docker build -t ghcr.io/{github-username}/{product}-webapp:latest .
 
 # 4. Tag with commit SHA for versioning
-docker tag ghcr.io/awynne/gridpulse-webapp:latest ghcr.io/awynne/gridpulse-webapp:$(git rev-parse --short HEAD)
+docker tag ghcr.io/{github-username}/{product}-webapp:latest ghcr.io/{github-username}/{product}-webapp:$(git rev-parse --short HEAD)
 
 # 5. Push both tags
-docker push ghcr.io/awynne/gridpulse-webapp:latest
-docker push ghcr.io/awynne/gridpulse-webapp:$(git rev-parse --short HEAD)
+docker push ghcr.io/{github-username}/{product}-webapp:latest
+docker push ghcr.io/{github-username}/{product}-webapp:$(git rev-parse --short HEAD)
 ```
 
 #### Requirements
@@ -42,38 +42,38 @@ docker push ghcr.io/awynne/gridpulse-webapp:$(git rev-parse --short HEAD)
 #### Prerequisites
 - [ ] GitHub Personal Access Token with `write:packages` permission
 - [ ] Docker installed and running
-- [ ] Access to `gridpulse-data` repository
+- [ ] Access to `{product}-data` repository
 
 #### Retrieval Service
 ```bash
 # 1. Login to GHCR
-echo $GITHUB_PAT | docker login ghcr.io -u awynne --password-stdin
+echo $GITHUB_PAT | docker login ghcr.io -u {github-username} --password-stdin
 
 # 2. Navigate to data repository
-cd gridpulse-data
+cd {product}-data
 
 # 3. Build retrieval image
-docker build -f Dockerfile.retrieval -t ghcr.io/awynne/gridpulse-data/retrieval:latest .
+docker build -f Dockerfile.retrieval -t ghcr.io/{github-username}/{product}-data/retrieval:latest .
 
 # 4. Tag with commit SHA
-docker tag ghcr.io/awynne/gridpulse-data/retrieval:latest ghcr.io/awynne/gridpulse-data/retrieval:$(git rev-parse --short HEAD)
+docker tag ghcr.io/{github-username}/{product}-data/retrieval:latest ghcr.io/{github-username}/{product}-data/retrieval:$(git rev-parse --short HEAD)
 
 # 5. Push both tags
-docker push ghcr.io/awynne/gridpulse-data/retrieval:latest
-docker push ghcr.io/awynne/gridpulse-data/retrieval:$(git rev-parse --short HEAD)
+docker push ghcr.io/{github-username}/{product}-data/retrieval:latest
+docker push ghcr.io/{github-username}/{product}-data/retrieval:$(git rev-parse --short HEAD)
 ```
 
 #### Computation Service
 ```bash
 # 1. Build computation image
-docker build -f Dockerfile.computation -t ghcr.io/awynne/gridpulse-data/computation:latest .
+docker build -f Dockerfile.computation -t ghcr.io/{github-username}/{product}-data/computation:latest .
 
 # 2. Tag with commit SHA
-docker tag ghcr.io/awynne/gridpulse-data/computation:latest ghcr.io/awynne/gridpulse-data/computation:$(git rev-parse --short HEAD)
+docker tag ghcr.io/{github-username}/{product}-data/computation:latest ghcr.io/{github-username}/{product}-data/computation:$(git rev-parse --short HEAD)
 
 # 3. Push both tags
-docker push ghcr.io/awynne/gridpulse-data/computation:latest
-docker push ghcr.io/awynne/gridpulse-data/computation:$(git rev-parse --short HEAD)
+docker push ghcr.io/{github-username}/{product}-data/computation:latest
+docker push ghcr.io/{github-username}/{product}-data/computation:$(git rev-parse --short HEAD)
 ```
 
 #### Requirements
@@ -97,7 +97,7 @@ docker push ghcr.io/awynne/gridpulse-data/computation:$(git rev-parse --short HE
 ### Test Authentication
 ```bash
 # Verify login worked
-docker pull ghcr.io/awynne/gridpulse-webapp:latest 2>/dev/null && echo "✅ Authentication working" || echo "❌ Authentication failed"
+docker pull ghcr.io/{github-username}/{product}-webapp:latest 2>/dev/null && echo "✅ Authentication working" || echo "❌ Authentication failed"
 ```
 
 ---
@@ -113,7 +113,7 @@ Once images are pushed:
 ```bash
 # Force new deployment with latest images
 aws ecs update-service \
-  --cluster gridpulse-prod \
+  --cluster {product}-prod \
   --service web \
   --force-new-deployment
 ```
@@ -125,11 +125,11 @@ aws ecs update-service \
 ### Check Images Exist
 ```bash
 # Webapp
-docker manifest inspect ghcr.io/awynne/gridpulse-webapp:latest
+docker manifest inspect ghcr.io/{github-username}/{product}-webapp:latest
 
 # Data services
-docker manifest inspect ghcr.io/awynne/gridpulse-data/retrieval:latest
-docker manifest inspect ghcr.io/awynne/gridpulse-data/computation:latest
+docker manifest inspect ghcr.io/{github-username}/{product}-data/retrieval:latest
+docker manifest inspect ghcr.io/{github-username}/{product}-data/computation:latest
 ```
 
 ### Repository Settings

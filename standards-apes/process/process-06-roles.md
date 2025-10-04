@@ -2,7 +2,7 @@
 
 ## Overview
 
-The GridPulse project uses a role-based development model where developers work only with the modules relevant to their responsibilities plus the documentation module. This approach:
+The {Product} project uses a role-based development model where developers work only with the modules relevant to their responsibilities plus the documentation module. This approach:
 - Reduces workspace complexity
 - Improves focus and productivity
 - Maintains clear boundaries between domains
@@ -11,7 +11,7 @@ The GridPulse project uses a role-based development model where developers work 
 ## Setup Process
 
 All developers follow the same initial process:
-1. Clone the gridpulse-project repository (see main README)
+1. Clone the {product}-project repository (see main README)
 2. Run `./scripts/setup-developer.sh [role]` with their role identifier
 3. Work within their initialized modules
 
@@ -19,7 +19,7 @@ All developers follow the same initial process:
 
 ### Full Stack Developer
 **Role Identifier:** `full-stack`
-**Primary Modules:** `gridpulse-webapp`, `gridpulse-docs`
+**Primary Modules:** `{product}-webapp`, `{product}-docs`
 
 **Responsibilities:**
 - React Router v7 application development
@@ -29,10 +29,10 @@ All developers follow the same initial process:
 - Frontend feature development and user interactions
 
 **Key Documentation:**
-- `gridpulse-docs/standards/tech/tech-03-react-router.md` - React Router v7 patterns
-- `gridpulse-docs/standards/development/` - Coding standards and specifications
-- `gridpulse-docs/product/prd/` - Product requirements and features
-- `gridpulse-webapp/docs/specs/` - Technical implementation specifications
+- `{product}-docs/standards/tech/tech-03-react-router.md` - React Router v7 patterns
+- `{product}-docs/standards/development/` - Coding standards and specifications
+- `{product}-docs/product/prd/` - Product requirements and features
+- `{product}-webapp/docs/specs/` - Technical implementation specifications
 
 **Technologies:**
 - TypeScript, React, React Router v7
@@ -50,7 +50,7 @@ All developers follow the same initial process:
 
 ### Data Engineer/Scientist
 **Role Identifier:** `data-engineer`
-**Primary Modules:** `gridpulse-data`, `gridpulse-docs`
+**Primary Modules:** `{product}-data`, `{product}-docs`
 
 **Responsibilities:**
 - EIA data retrieval services and API integration
@@ -60,10 +60,10 @@ All developers follow the same initial process:
 - Performance optimization of data operations
 
 **Key Documentation:**
-- `gridpulse-docs/standards/development/` - Development standards
-- `gridpulse-docs/product/architecture/architecture.md` - System architecture
-- `gridpulse-docs/product/prd/` - Data requirements and specifications
-- `gridpulse-data/docs/specs/` - Data pipeline specifications
+- `{product}-docs/standards/development/` - Development standards
+- `{product}-docs/product/architecture/architecture.md` - System architecture
+- `{product}-docs/product/prd/` - Data requirements and specifications
+- `{product}-data/docs/specs/` - Data pipeline specifications
 
 **Technologies:**
 - Python, AsyncIO, FastAPI
@@ -81,7 +81,7 @@ All developers follow the same initial process:
 
 ### DevOps Engineer
 **Role Identifier:** `devops`
-**Primary Modules:** `gridpulse-infra`, `gridpulse-docs`
+**Primary Modules:** `{product}-infra`, `{product}-docs`
 
 **Responsibilities:**
 - AWS infrastructure management and automation
@@ -91,10 +91,10 @@ All developers follow the same initial process:
 - Monitoring, logging, and alerting systems
 
 **Key Documentation:**
-- `gridpulse-docs/standards/tech/tech-01-terraform.md` - Infrastructure as code standards
-- `gridpulse-docs/standards/tech/tech-02-aws.md` - AWS service guidelines
-- `gridpulse-docs/product/devops/` - Deployment and operations procedures
-- `gridpulse-infra/docs/specs/` - Infrastructure specifications
+- `{product}-docs/standards/tech/tech-01-terraform.md` - Infrastructure as code standards
+- `{product}-docs/standards/tech/tech-02-aws.md` - AWS service guidelines
+- `{product}-docs/product/devops/` - Deployment and operations procedures
+- `{product}-infra/docs/specs/` - Infrastructure specifications
 
 **Technologies:**
 - Terraform, AWS CLI
@@ -112,7 +112,7 @@ All developers follow the same initial process:
 
 ### Engineering Manager
 **Role Identifier:** `engineering-manager`
-**Primary Modules:** `gridpulse-docs`
+**Primary Modules:** `{product}-docs`
 
 **Responsibilities:**
 - Development process refinement and standardization
@@ -122,11 +122,11 @@ All developers follow the same initial process:
 - Technical roadmap planning and execution
 
 **Key Documentation:**
-- `gridpulse-docs/standards/process/` - All process documents and workflows
-- `gridpulse-docs/product/architecture/` - System architecture decisions
-- `gridpulse-docs/standards/development/` - Development standards and patterns
+- `{product}-docs/standards/process/` - All process documents and workflows
+- `{product}-docs/product/architecture/` - System architecture decisions
+- `{product}-docs/standards/development/` - Development standards and patterns
 - Module `docs/status.md` files - Progress tracking across all modules
-- `gridpulse-docs/product/roadmap/` - Technical roadmap and planning
+- `{product}-docs/product/roadmap/` - Technical roadmap and planning
 
 **Activities:**
 - Review and improve development processes
@@ -150,11 +150,11 @@ All developers follow the same initial process:
 - User feedback integration and product iteration
 
 **Key Documentation:**
-- `gridpulse-docs/product/requirements/` - PRDs and feature requirements
-- `gridpulse-docs/product/roadmap/` - Product roadmap and release planning
+- `{product}-docs/product/requirements/` - PRDs and feature requirements
+- `{product}-docs/product/roadmap/` - Product roadmap and release planning
 - All module `docs/status.md` files - Implementation progress tracking
 - All module `docs/specs/` - Technical specifications for features
-- `gridpulse-docs/product/architecture/` - System capabilities and limitations
+- `{product}-docs/product/architecture/` - System capabilities and limitations
 
 **Activities:**
 - Update product roadmap based on development progress
@@ -173,10 +173,10 @@ Product Owners have read access to all modules for comprehensive status assessme
 Occasionally, developers may need to reference another module:
 ```bash
 # Temporarily add another module
-git submodule update --init gridpulse-webapp
+git submodule update --init {product}-webapp
 
 # After you're done, you can deinitialize if desired
-git submodule deinit gridpulse-webapp
+git submodule deinit {product}-webapp
 ```
 
 ### Communication Patterns
@@ -231,7 +231,7 @@ When an LLM is assigned a role, it should:
 ## Best Practices
 
 1. **Stay within your role's scope** - Focus on your assigned modules and responsibilities
-2. **Always include gridpulse-docs** - Reference standards and requirements regularly
+2. **Always include {product}-docs** - Reference standards and requirements regularly
 3. **Communicate dependencies early** - Flag cross-module needs to appropriate roles
 4. **Update status regularly** - Keep your module's `docs/status.md` current
 5. **Follow established patterns** - Reference existing code and documentation standards

@@ -1,7 +1,7 @@
 # Configuration and Secrets Management Standards
 
 ## Overview
-This document defines the standards and procedures for managing environment configuration and secrets across the GridPulse project infrastructure.
+This document defines the standards and procedures for managing environment configuration and secrets across the {Product} project infrastructure.
 
 ## SOPS Age Key Management
 
@@ -20,7 +20,7 @@ For disaster recovery and team continuity, maintain an encrypted backup in AWS S
 ```bash
 # Create backup secret in AWS
 aws secretsmanager create-secret \
-  --name "gridpulse-prod/sops-age-key" \
+  --name "{product}-prod/sops-age-key" \
   --description "Backup of SOPS age encryption key for disaster recovery" \
   --secret-string "$(cat ~/.config/sops/age/keys.txt)"
 ```
@@ -29,7 +29,7 @@ aws secretsmanager create-secret \
 ```bash
 # Restore from AWS backup (emergency use only)
 aws secretsmanager get-secret-value \
-  --secret-id "gridpulse-prod/sops-age-key" \
+  --secret-id "{product}-prod/sops-age-key" \
   --query SecretString --output text > ~/.config/sops/age/keys.txt
 
 # Set proper permissions
@@ -69,7 +69,7 @@ Each `config/$ENV.tfvars` file contains:
 ```hcl
 # Environment configuration
 environment    = "prod"
-project_name   = "gridpulse"
+project_name   = "{product}"
 aws_region     = "us-east-1"
 vpc_cidr       = "10.0.0.0/16"
 

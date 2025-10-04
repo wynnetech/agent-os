@@ -1,6 +1,6 @@
 # Document Naming Examples
 
-This document provides concrete examples of the date-based naming standard for all document types in the GridPulse project.
+This document provides concrete examples of the date-based naming standard for all document types in the {Product} project.
 
 ## Standard Format
 
@@ -83,7 +83,7 @@ yyyy-mm-dd-[component-]doctype-kebab-name[.md|/]
 
 ```
 # Infrastructure specs:
-gridpulse-infra/.apes/specs/
+{product}-infra/.apes/specs/
   2024-10-03-spec-ecs-fargate/
     spec.md
     spec-lite.md
@@ -92,7 +92,7 @@ gridpulse-infra/.apes/specs/
     spec-lite.md
 
 # Webapp specs:
-gridpulse-webapp/.apes/specs/
+{product}-webapp/.apes/specs/
   2024-09-22-spec-microservice-separation/
     spec.md
     spec-lite.md
@@ -101,7 +101,7 @@ gridpulse-webapp/.apes/specs/
     spec-lite.md
 
 # Data specs:
-gridpulse-data/.apes/specs/
+{product}-data/.apes/specs/
   2024-08-22-spec-eia-data-ingestion/
     spec.md
     spec-lite.md
@@ -144,13 +144,13 @@ gridpulse-data/.apes/specs/
 
 ```
 # Simple research (single file):
-gridpulse-webapp/docs/research/
+{product}-webapp/docs/research/
   2024-08-23-research-eia930-data-volume-analysis.md
   2024-08-22-research-python-migration-analysis.md
   2024-10-15-research-caching-strategy-evaluation.md
 
 # Complex research (directory with multiple files):
-gridpulse-infra/docs/research/
+{product}-infra/docs/research/
   2024-09-17-research-nat-solutions/
     research.md
     benchmarks.md
@@ -161,7 +161,7 @@ gridpulse-infra/docs/research/
     diagrams/
 
 # Data research:
-gridpulse-data/docs/research/
+{product}-data/docs/research/
   2024-08-25-research-analytics-pipeline-design.md
   2024-09-01-research-timescaledb-performance.md
 ```
@@ -220,9 +220,9 @@ INFRA-008-cloudflare-tunnel.md
 2024-09-22-product-arch-microservice-data-separation.md
 
 # Specs (date only, in directories):
-gridpulse-webapp/.apes/specs/2024-09-22-spec-user-authentication/
-gridpulse-data/.apes/specs/2024-08-22-spec-eia-ingestion/
-gridpulse-infra/.apes/specs/2024-10-03-spec-cloudflare-tunnel/
+{product}-webapp/.apes/specs/2024-09-22-spec-user-authentication/
+{product}-data/.apes/specs/2024-08-22-spec-eia-ingestion/
+{product}-infra/.apes/specs/2024-10-03-spec-cloudflare-tunnel/
 
 # Research (date with dashes):
 2024-08-23-research-eia930-data-volume-analysis.md
@@ -248,7 +248,7 @@ gridpulse-infra/.apes/specs/2024-10-03-spec-cloudflare-tunnel/
 ## Complete Directory Tree Example
 
 ```
-gridpulse-project/
+{product}-project/
 ├── .apes/
 │   └── epics/
 │       ├── 2025-10-01-daily-pulse/
@@ -264,7 +264,7 @@ gridpulse-project/
 │       ├── 2024-10-03-product-arch-system-overview.md
 │       ├── 2024-09-15-product-arch-data-flow.md
 │       └── 2025-10-01-product-arch-overview.md (legacy)
-├── gridpulse-infra/
+├── {product}-infra/
 │   ├── .apes/
 │   │   └── specs/
 │   │       ├── 2024-10-03-spec-ecs-fargate/
@@ -285,7 +285,7 @@ gridpulse-project/
 │           └── 2024-10-05-research-performance-optimization/
 │               ├── research.md
 │               └── benchmarks.md
-├── gridpulse-webapp/
+├── {product}-webapp/
 │   ├── .apes/
 │   │   └── specs/
 │   │       ├── 2024-09-22-spec-microservice-separation/
@@ -296,7 +296,7 @@ gridpulse-project/
 │       └── research/
 │           ├── 2024-08-23-research-eia930-data-volume.md
 │           └── 2024-08-22-research-python-migration.md
-└── gridpulse-data/
+└── {product}-data/
     ├── .apes/
     │   └── specs/
     │       ├── 2024-08-22-spec-eia-ingestion/

@@ -2,13 +2,13 @@
 
 ## Purpose
 
-This document consolidates all documentation standards for the GridPulse project, establishing clear conventions for file naming, content structure, lifecycle management, and quality requirements. Following these standards ensures consistency, discoverability, and maintainability across all modules.
+This document consolidates all documentation standards for the {Product} project, establishing clear conventions for file naming, content structure, lifecycle management, and quality requirements. Following these standards ensures consistency, discoverability, and maintainability across all modules.
 
 ## Distributed Repository Naming Strategy
 
 ### The Problem with Sequential Numbering
 
-GridPulse uses a distributed repository structure where architectural decisions and documentation are spread across multiple repos (umbrella, gridpulse-webapp, gridpulse-data, gridpulse-infra). Sequential numbering (e.g., `adr-001`, `arch-012`) creates conflicts:
+{Product} uses a distributed repository structure where architectural decisions and documentation are spread across multiple repos (umbrella, {product}-webapp, {product}-data, {product}-infra). Sequential numbering (e.g., `adr-001`, `arch-012`) creates conflicts:
 
 **Example conflict:**
 - Umbrella repo has: `2025-09-22-product-adr-microservice-separation.md`
@@ -44,7 +44,7 @@ GridPulse uses a distributed repository structure where architectural decisions 
 2024-09-17-infra-adr-fck-nat-community-solution.md
 
 # Repo-specific docs (omit component):
-gridpulse-webapp/.apes/specs/2024-10-03-ecs-deployment/spec.md
+{product}-webapp/.apes/specs/2024-10-03-ecs-deployment/spec.md
 .apes/epics/2025-10-01-daily-pulse/epic.md
 ```
 
@@ -222,7 +222,7 @@ process-03-development.md
 process-06-roles.md
 ```
 
-**Location:** `gridpulse-docs/standards/process/`
+**Location:** `{product}-docs/standards/process/`
 
 **Why:** Process docs define HOW we work, applicable across all projects and contexts.
 
@@ -242,7 +242,7 @@ standards-04-task.md
 standards-07-documentation.md
 ```
 
-**Location:** `gridpulse-docs/standards/development/`
+**Location:** `{product}-docs/standards/development/`
 
 **Why:** Standards docs define phase-specific requirements (spec writing, task breakdown, etc.).
 
@@ -263,7 +263,7 @@ tech-03-react-router.md
 tech-git-submodules.md
 ```
 
-**Location:** `gridpulse-docs/standards/tech/`
+**Location:** `{product}-docs/standards/tech/`
 
 **Why:** Technology standards are specific to tools and frameworks, separate from general process standards.
 
@@ -324,13 +324,13 @@ Coverage:    85.3% statements
 
 **Correct:**
 ```
-gridpulse-webapp/docs/specs/WEBAPP-001.md
-gridpulse-docs/standards/development/standards-01-spec.md
+{product}-webapp/docs/specs/WEBAPP-001.md
+{product}-docs/standards/development/standards-01-spec.md
 ```
 
 **Incorrect:**
 ```
-/home/user/projects/gridpulse/webapp/docs/...  (absolute path)
+/home/user/projects/{product}/webapp/docs/...  (absolute path)
 ../../../docs/specs/...  (too many relative jumps)
 ```
 
@@ -360,8 +360,8 @@ Documentation follows a natural lifecycle from planning to operations:
 ### Phase 4: Completed
 - Mark spec as ✅ Completed
 - Migrate documentation to permanent locations:
-  - **Architecture decisions** → `gridpulse-docs/product/architecture/`
-  - **Technical standards** → `gridpulse-docs/standards/tech/`
+  - **Architecture decisions** → `{product}-docs/product/architecture/`
+  - **Technical standards** → `{product}-docs/standards/tech/`
   - **Module implementation** → `{module}/docs/`
   - **Operational procedures** → `{module}/docs/runbooks/`
 
@@ -381,7 +381,7 @@ When marking a spec as ✅ Completed, ask:
 **Documents needed:**
 - User stories following standards-02-user-story.md format
 - Acceptance criteria in EARS format (Event-Action-Result-State)
-- Product requirements in `gridpulse-docs/product/prd/`
+- Product requirements in `{product}-docs/product/prd/`
 
 **Example:**
 ```markdown
@@ -409,7 +409,7 @@ When marking a spec as ✅ Completed, ask:
 - ADRs for significant decisions (standards-05-adr.md)
 - System diagrams and data flows
 
-**Location:** `gridpulse-docs/product/architecture/` and `gridpulse-docs/product/adr/`
+**Location:** `{product}-docs/product/architecture/` and `{product}-docs/product/adr/`
 
 ### Implementation Phase
 
@@ -455,7 +455,7 @@ The documentation lifecycle ensures knowledge flows between teams without silos.
 
 **Documentation Flow Example - Container Strategy:**
 1. **DevOps** documents container registry approach in infra spec
-2. **After completion** → Architecture doc in `gridpulse-docs/product/architecture/`
+2. **After completion** → Architecture doc in `{product}-docs/product/architecture/`
 3. **Webapp/Data teams** reference this when setting up their container builds
 4. **Cross-reference**: Each team's container build workflows link back to architecture doc
 
@@ -481,7 +481,7 @@ Each task should include:
 **By Role:**
 
 **Full Stack Developer:**
-- Component library docs (if reusable components)
+- Component library docs (if reusable components created)
 - API integration patterns (if new integrations)
 - User workflow documentation (if new features)
 
@@ -587,7 +587,7 @@ Before marking documentation complete:
 ### Project Documentation Layout
 
 ```
-gridpulse-docs/
+{product}-docs/
 ├── product/
 │   ├── architecture/          # System architecture
 │   │   ├── README.md
@@ -627,12 +627,12 @@ gridpulse-docs/
 **Correct:**
 ```bash
 # Create research doc with current date
-touch gridpulse-webapp/docs/research/20251015-research-caching-strategy-evaluation.md
+touch {product}-webapp/docs/research/20251015-research-caching-strategy-evaluation.md
 ```
 
 **File content:**
 ```markdown
-# Caching Strategy Evaluation for GridPulse Webapp
+# Caching Strategy Evaluation for {Product} Webapp
 
 **Date**: 2025-10-15
 **Author**: Development Team
@@ -658,7 +658,7 @@ Evaluated Redis, in-memory, and database caching strategies...
 
 **Documentation Deliverables:**
 - During: Update WEBAPP-045 with API client implementation
-- After: Create API contract doc in gridpulse-docs/product/architecture/
+- After: Create API contract doc in {product}-docs/product/architecture/
 - After - Cross-Team: Create DATA-023 issue in data repo for compute service implementation
 ```
 
@@ -670,8 +670,8 @@ Evaluated Redis, in-memory, and database caching strategies...
 ```markdown
 ## Documentation Migration (Completion)
 
-- [x] Created arch-018-authentication-flow.md in gridpulse-docs/product/architecture/
-- [x] Created tech-05-authentication-patterns.md in gridpulse-docs/standards/tech/
+- [x] Created arch-018-authentication-flow.md in {product}-docs/product/architecture/
+- [x] Created tech-05-authentication-patterns.md in {product}-docs/standards/tech/
 - [x] Updated WEBAPP-048 status to ✅ Completed
 - [x] Added links from other specs to new architecture doc
 ```
@@ -688,8 +688,8 @@ Evaluated Redis, in-memory, and database caching strategies...
 **After (correct):**
 ```markdown
 ## Dependencies
-- DATA-015: EIA Data Ingestion Service (in gridpulse-data module)
-- See [2025-10-02-infra-arch-performance.md](../../gridpulse-docs/product/architecture/2025-10-02-infra-arch-performance.md) for caching architecture
+- DATA-015: EIA Data Ingestion Service (in {product}-data module)
+- See [2025-10-02-infra-arch-performance.md](../../{product}-docs/product/architecture/2025-10-02-infra-arch-performance.md) for caching architecture
 ```
 
 ## Related Standards
@@ -705,7 +705,7 @@ Evaluated Redis, in-memory, and database caching strategies...
 
 ## Summary
 
-This document consolidates documentation standards from across the GridPulse project, providing:
+This document consolidates documentation standards from across the {Product} project, providing:
 
 1. **Clear file naming conventions** for all document types
 2. **Research document standard** (YYYYMMDD-research-topic-kebab-case.md)
@@ -714,4 +714,4 @@ This document consolidates documentation standards from across the GridPulse pro
 5. **Quality requirements** ("done means done")
 6. **Practical examples** for common scenarios
 
-Following these standards ensures consistent, discoverable, and maintainable documentation across all GridPulse modules.
+Following these standards ensures consistent, discoverable, and maintainable documentation across all {Product} modules.

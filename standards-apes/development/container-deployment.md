@@ -1,18 +1,18 @@
 # Container Deployment Guide
 
 ## Overview
-This guide provides webapp and data teams with the process for building and deploying container images to GitHub Container Registry (GHCR) for use by the GridPulse infrastructure.
+This guide provides webapp and data teams with the process for building and deploying container images to GitHub Container Registry (GHCR) for use by the {Product} infrastructure.
 
 ## Container Registry Strategy
 
 ### Repository Structure
-- **Web Application**: `ghcr.io/awynne/gridpulse-webapp:latest`
-- **Data Retrieval**: `ghcr.io/awynne/gridpulse-data/retrieval:latest`
-- **Data Computation**: `ghcr.io/awynne/gridpulse-data/computation:latest`
+- **Web Application**: `ghcr.io/{github-username}/{product}-webapp:latest`
+- **Data Retrieval**: `ghcr.io/{github-username}/{product}-data/retrieval:latest`
+- **Data Computation**: `ghcr.io/{github-username}/{product}-data/computation:latest`
 
 ### Team Responsibilities
-- **Webapp Team**: Build and push `gridpulse-webapp` images
-- **Data Team**: Build and push `gridpulse-data/retrieval` and `gridpulse-data/computation` images
+- **Webapp Team**: Build and push `{product}-webapp` images
+- **Data Team**: Build and push `{product}-data/retrieval` and `{product}-data/computation` images
 - **Infrastructure Team**: Pull and deploy images via ECS
 
 ## GitHub Container Registry Setup
@@ -36,49 +36,49 @@ echo $GITHUB_PAT | docker login ghcr.io -u USERNAME --password-stdin
 
 ### Webapp Team Process
 ```bash
-# In gridpulse-webapp repository
-cd gridpulse-webapp
+# In {product}-webapp repository
+cd {product}-webapp
 
 # Build the image
-docker build -t ghcr.io/awynne/gridpulse-webapp:latest .
+docker build -t ghcr.io/{github-username}/{product}-webapp:latest .
 
 # Tag with commit SHA for versioning
-docker tag ghcr.io/awynne/gridpulse-webapp:latest ghcr.io/awynne/gridpulse-webapp:$(git rev-parse --short HEAD)
+docker tag ghcr.io/{github-username}/{product}-webapp:latest ghcr.io/{github-username}/{product}-webapp:$(git rev-parse --short HEAD)
 
 # Push both tags
-docker push ghcr.io/awynne/gridpulse-webapp:latest
-docker push ghcr.io/awynne/gridpulse-webapp:$(git rev-parse --short HEAD)
+docker push ghcr.io/{github-username}/{product}-webapp:latest
+docker push ghcr.io/{github-username}/{product}-webapp:$(git rev-parse --short HEAD)
 ```
 
 ### Data Team Process
 
 #### Retrieval Service
 ```bash
-# In gridpulse-data repository
-cd gridpulse-data
+# In {product}-data repository
+cd {product}-data
 
 # Build retrieval image
-docker build -f Dockerfile.retrieval -t ghcr.io/awynne/gridpulse-data/retrieval:latest .
+docker build -f Dockerfile.retrieval -t ghcr.io/{github-username}/{product}-data/retrieval:latest .
 
 # Tag with commit SHA
-docker tag ghcr.io/awynne/gridpulse-data/retrieval:latest ghcr.io/awynne/gridpulse-data/retrieval:$(git rev-parse --short HEAD)
+docker tag ghcr.io/{github-username}/{product}-data/retrieval:latest ghcr.io/{github-username}/{product}-data/retrieval:$(git rev-parse --short HEAD)
 
 # Push both tags
-docker push ghcr.io/awynne/gridpulse-data/retrieval:latest
-docker push ghcr.io/awynne/gridpulse-data/retrieval:$(git rev-parse --short HEAD)
+docker push ghcr.io/{github-username}/{product}-data/retrieval:latest
+docker push ghcr.io/{github-username}/{product}-data/retrieval:$(git rev-parse --short HEAD)
 ```
 
 #### Computation Service
 ```bash
 # Build computation image
-docker build -f Dockerfile.computation -t ghcr.io/awynne/gridpulse-data/computation:latest .
+docker build -f Dockerfile.computation -t ghcr.io/{github-username}/{product}-data/computation:latest .
 
 # Tag with commit SHA
-docker tag ghcr.io/awynne/gridpulse-data/computation:latest ghcr.io/awynne/gridpulse-data/computation:$(git rev-parse --short HEAD)
+docker tag ghcr.io/{github-username}/{product}-data/computation:latest ghcr.io/{github-username}/{product}-data/computation:$(git rev-parse --short HEAD)
 
 # Push both tags
-docker push ghcr.io/awynne/gridpulse-data/computation:latest
-docker push ghcr.io/awynne/gridpulse-data/computation:$(git rev-parse --short HEAD)
+docker push ghcr.io/{github-username}/{product}-data/computation:latest
+docker push ghcr.io/{github-username}/{product}-data/computation:$(git rev-parse --short HEAD)
 ```
 
 ## GitHub Actions Integration
@@ -164,7 +164,7 @@ If you need to deploy a specific version:
 ### Authentication Issues
 ```bash
 # Verify GHCR login
-docker pull ghcr.io/awynne/gridpulse-webapp:latest
+docker pull ghcr.io/{github-username}/{product}-webapp:latest
 
 # Check GitHub package permissions
 # Go to github.com/settings/tokens and verify PAT scopes
@@ -172,7 +172,7 @@ docker pull ghcr.io/awynne/gridpulse-webapp:latest
 
 ### Image Pull Issues
 - Ensure repository is private and GHCR credentials are configured in infrastructure
-- Check image exists: `docker manifest inspect ghcr.io/awynne/gridpulse-webapp:latest`
+- Check image exists: `docker manifest inspect ghcr.io/{github-username}/{product}-webapp:latest`
 - Verify image architecture matches ECS (linux/amd64)
 
 ### Build Issues

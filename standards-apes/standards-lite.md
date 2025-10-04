@@ -1,6 +1,6 @@
-# GridPulse Development Standards (Lite)
+# APES Development Standards (Lite)
 
-Quick reference for GridPulse development standards. Load full standards JIT as needed.
+Quick reference for APES development standards. Load full standards JIT as needed.
 
 ## Core Principles
 
@@ -31,9 +31,9 @@ Quick reference for GridPulse development standards. Load full standards JIT as 
 - **Coding Standards** - Code quality (JIT: `standards-apes/process/process-05-coding.md`)
 - **Roles** - Team responsibilities (JIT: `standards-apes/process/process-06-roles.md`)
 
-## Standards vs Project Documentation
+## Standards vs Product Documentation
 
-- **Standards** (`agent-os/standards-apes/`): Universal methodologies across any project
-- **Product** (`.agent-os/product/`): GridPulse-specific implementation details
+- **Standards** (`apes-framework/standards-apes/`): Universal methodologies across any product
+- **Product** (`.apes/product/`): Product-specific implementation details
 
-Full standards README: `agent-os/standards-apes/README.md`
+Full standards README: `apes-framework/standards-apes/README.md`
