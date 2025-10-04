@@ -47,7 +47,7 @@ READ in this exact order:
 1. @.agent-os/product/mission-lite.md
 2. @gridpulse-webapp/.agent-os/product/mission-lite.md
 3. @.agent-os/product/roadmap.md (current phase only)
-4. @agent-os/standards-gridpulse/standards-lite.md
+4. @agent-os/standards-apes/standards-lite.md
 
 Total expected: ~295 lines
 ```
@@ -58,7 +58,7 @@ READ in this exact order:
 1. @.agent-os/product/mission-lite.md
 2. @gridpulse-data/.agent-os/product/mission-lite.md
 3. @.agent-os/product/roadmap.md (current phase only)
-4. @agent-os/standards-gridpulse/standards-lite.md
+4. @agent-os/standards-apes/standards-lite.md
 
 Total expected: ~295 lines
 ```
@@ -70,7 +70,7 @@ READ in this exact order:
 2. @gridpulse-infra/.agent-os/product/mission-lite.md
 3. @gridpulse-infra/README.md (Terraform setup, SOPS workflow, config structure)
 4. @.agent-os/product/roadmap.md (current phase only)
-5. @agent-os/standards-gridpulse/standards-lite.md
+5. @agent-os/standards-apes/standards-lite.md
 
 Total expected: ~450 lines
 ```
@@ -80,7 +80,7 @@ Total expected: ~450 lines
 READ in this exact order:
 1. @.agent-os/product/mission-lite.md
 2. @.agent-os/product/roadmap.md
-3. @agent-os/standards-gridpulse/standards-lite.md
+3. @agent-os/standards-apes/standards-lite.md
 
 Total expected: ~200 lines
 Note: No component context - docs only access
@@ -260,23 +260,23 @@ When user begins specific work, load relevant full standards from roles.yml jit_
 
   **IF task_type == "create_spec":**
     READ jit_standards.spec file
-    Example: @agent-os/standards-gridpulse/development/standards-01-spec.md
+    Example: @agent-os/standards-apes/development/standards-01-spec.md
 
   **IF task_type == "react_development":**
     READ jit_standards.react file
-    Example: @agent-os/standards-gridpulse/tech/tech-03-react-router.md
+    Example: @agent-os/standards-apes/tech/tech-03-react-router.md
 
   **IF task_type == "deployment":**
     READ jit_standards.containers file
-    Example: @agent-os/standards-gridpulse/development/container-deployment.md
+    Example: @agent-os/standards-apes/development/container-deployment.md
 
   **IF task_type == "terraform":**
     READ jit_standards.terraform file
-    Example: @agent-os/standards-gridpulse/tech/tech-01-terraform.md
+    Example: @agent-os/standards-apes/tech/tech-01-terraform.md
 
   **IF task_type == "aws_infrastructure":**
     READ jit_standards.aws file
-    Example: @agent-os/standards-gridpulse/tech/tech-02-aws.md
+    Example: @agent-os/standards-apes/tech/tech-02-aws.md
 </conditional_loading>
 
 <loading_trigger>

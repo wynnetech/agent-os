@@ -8,10 +8,10 @@ roles:
       - .agent-os/product/mission-lite.md
       - gridpulse-webapp/.agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
-      - agent-os/standards-gridpulse/standards-lite.md
+      - agent-os/standards-apes/standards-lite.md
     jit_standards:
-      react: standards-gridpulse/tech/tech-03-react-router.md
-      spec: standards-gridpulse/development/standards-01-spec.md
+      react: standards-apes/tech/tech-03-react-router.md
+      spec: standards-apes/development/standards-01-spec.md
 
   data-engineer:
     submodules: [gridpulse-data, gridpulse-docs]
@@ -19,9 +19,9 @@ roles:
       - .agent-os/product/mission-lite.md
       - gridpulse-data/.agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
-      - agent-os/standards-gridpulse/standards-lite.md
+      - agent-os/standards-apes/standards-lite.md
     jit_standards:
-      spec: standards-gridpulse/development/standards-01-spec.md
+      spec: standards-apes/development/standards-01-spec.md
 
   devops:
     submodules: [gridpulse-infra, gridpulse-docs]
@@ -29,20 +29,20 @@ roles:
       - .agent-os/product/mission-lite.md
       - gridpulse-infra/.agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
-      - agent-os/standards-gridpulse/standards-lite.md
+      - agent-os/standards-apes/standards-lite.md
     jit_standards:
-      terraform: standards-gridpulse/tech/tech-01-terraform.md
-      aws: standards-gridpulse/tech/tech-02-aws.md
-      containers: standards-gridpulse/development/container-deployment.md
+      terraform: standards-apes/tech/tech-01-terraform.md
+      aws: standards-apes/tech/tech-02-aws.md
+      containers: standards-apes/development/container-deployment.md
 
   engineering-manager:
     submodules: [gridpulse-docs]
     initial_context:
       - .agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
-      - agent-os/standards-gridpulse/standards-lite.md
+      - agent-os/standards-apes/standards-lite.md
     jit_standards:
-      process: standards-gridpulse/process/
+      process: standards-apes/process/
 
   product-owner:
     submodules: [gridpulse-webapp, gridpulse-data, gridpulse-infra, gridpulse-docs]
