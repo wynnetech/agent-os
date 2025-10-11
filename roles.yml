@@ -9,9 +9,11 @@ roles:
       - gridpulse-webapp/.agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
       - agent-os/standards-apes/standards-lite.md
+      - docs/GIT-WORKFLOW-LITE.md
     jit_standards:
       react: standards-apes/tech/tech-03-react-router.md
       spec: standards-apes/development/standards-01-spec.md
+      git: docs/GIT-WORKFLOW.md
 
   data-engineer:
     submodules: [gridpulse-data, gridpulse-docs]
@@ -20,8 +22,10 @@ roles:
       - gridpulse-data/.agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
       - agent-os/standards-apes/standards-lite.md
+      - docs/GIT-WORKFLOW-LITE.md
     jit_standards:
       spec: standards-apes/development/standards-01-spec.md
+      git: docs/GIT-WORKFLOW.md
 
   devops:
     submodules: [gridpulse-infra, gridpulse-docs]
@@ -30,10 +34,12 @@ roles:
       - gridpulse-infra/.agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
       - agent-os/standards-apes/standards-lite.md
+      - docs/GIT-WORKFLOW-LITE.md
     jit_standards:
       terraform: standards-apes/tech/tech-01-terraform.md
       aws: standards-apes/tech/tech-02-aws.md
       containers: standards-apes/development/container-deployment.md
+      git: docs/GIT-WORKFLOW.md
 
   engineering-manager:
     submodules: [gridpulse-docs]
@@ -41,8 +47,10 @@ roles:
       - .agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
       - agent-os/standards-apes/standards-lite.md
+      - docs/GIT-WORKFLOW-LITE.md
     jit_standards:
       process: standards-apes/process/
+      git: docs/GIT-WORKFLOW.md
 
   product-owner:
     submodules: [gridpulse-webapp, gridpulse-data, gridpulse-infra, gridpulse-docs]
@@ -52,4 +60,6 @@ roles:
       - gridpulse-data/.agent-os/product/mission-lite.md
       - gridpulse-infra/.agent-os/product/mission-lite.md
       - .agent-os/product/roadmap.md
-    jit_standards: {}
+      - docs/GIT-WORKFLOW-LITE.md
+    jit_standards:
+      git: docs/GIT-WORKFLOW.md
