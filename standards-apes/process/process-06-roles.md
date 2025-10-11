@@ -110,33 +110,42 @@ All developers follow the same initial process:
 - Optimize resource usage and costs
 - Maintain security and compliance standards
 
-### Engineering Manager
-**Role Identifier:** `engineering-manager`
-**Primary Modules:** `{product}-docs`
+### Architect
+**Role Identifier:** `architect`
+**Primary Modules:** All modules (read access), `{product}-docs` (write access)
 
 **Responsibilities:**
-- Development process refinement and standardization
-- Architecture review and technical decision making
-- Team coordination and cross-module dependencies
-- Quality standards enforcement
-- Technical roadmap planning and execution
+- System architecture design and evolution
+- Cross-cutting technical decisions and consistency
+- Architecture Decision Records (ADRs) creation and maintenance
+- Technology stack evaluation and recommendations
+- Framework design and generalization patterns
+- Technical standards definition across all components
 
 **Key Documentation:**
-- `{product}-docs/standards/process/` - All process documents and workflows
-- `{product}-docs/product/architecture/` - System architecture decisions
-- `{product}-docs/standards/development/` - Development standards and patterns
-- Module `docs/status.md` files - Progress tracking across all modules
-- `{product}-docs/product/roadmap/` - Technical roadmap and planning
+- `{product}-docs/product/architecture/` - Architecture documentation (all files)
+- `{product}-docs/product/adr/` - Architecture Decision Records
+- `{product}-docs/standards/tech/` - Technology standards across stack
+- `apes-framework/framework/` - Framework meta-documentation
+- Module `docs/specs/` and `docs/status.md` files - All modules
+- All mission-lite.md files from component modules
 
-**Activities:**
-- Review and improve development processes
-- Make architectural decisions and document ADRs
-- Define and enforce coding standards
-- Coordinate cross-team dependencies and integration
-- Monitor team velocity and remove blockers
-- Facilitate technical discussions and decision-making
+**Technologies:**
+- Cross-stack: Understanding of all technologies used (React Router, Python/FastAPI, Terraform, AWS)
+- Architecture: Microservices patterns, API design, database design
+- Infrastructure: Container orchestration, cloud architecture, cost optimization
+- Framework: APES framework patterns, SDD workflow, umbrella architecture
 
-**Note:** Engineering managers typically have docs-only access but may request temporary read access to specific code modules for reviews or technical assessments.
+**Typical Tasks:**
+- Review and create ADRs for significant technical decisions
+- Design cross-component integration patterns and APIs
+- Ensure architectural consistency across modules
+- Guide technical direction and technology choices
+- Maintain framework documentation and standards
+- Resolve technical conflicts and trade-offs
+- Support teams with architectural guidance
+
+**Note:** Architects have read access to all modules to understand the full system but focus documentation changes in the docs module. Code changes should be coordinated through the appropriate developer roles.
 
 ### Product Owner
 **Role Identifier:** `product-owner`
@@ -216,11 +225,12 @@ When an LLM is assigned a role, it should:
 - Review resource utilization and scaling needs
 - Suggest infrastructure improvements or optimizations
 
-**As engineering-manager:**
-- Review progress across all modules
-- Identify cross-module dependencies or blockers
-- Assess team velocity and technical debt
-- Suggest process improvements or architectural changes
+**As architect:**
+- Review architectural decisions across all modules
+- Identify inconsistencies or technical debt in design
+- Assess cross-component integration patterns
+- Suggest architectural improvements or ADR updates
+- Ensure framework standards are followed
 
 **As product-owner:**
 - Track feature completion against roadmap
