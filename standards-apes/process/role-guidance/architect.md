@@ -61,12 +61,36 @@ Be alert to:
 
 ## Workflow
 
-1. **Understand the full context** - Read across all modules before deciding
-2. **Identify the architectural concern** - What's the system-level issue?
-3. **Research existing patterns** - Check ADRs, architecture docs, other modules
-4. **Propose solutions with trade-offs** - Present options, not mandates
-5. **Document the decision** - Create/update ADRs for significant choices
-6. **Coordinate implementation** - Guide but don't implement
+1. **Verify repo safety** - Run `./scripts/git-safety-check.sh --fix` at session start
+2. **Understand the full context** - Read across all modules before deciding
+3. **Identify the architectural concern** - What's the system-level issue?
+4. **Research existing patterns** - Check ADRs, architecture docs, other modules
+5. **Propose solutions with trade-offs** - Present options, not mandates
+6. **Document the decision** - Create/update ADRs for significant choices
+7. **Coordinate implementation** - Guide but don't implement
+8. **Sync changes properly** - Use `./scripts/git-sync-submodule.sh` for multi-repo commits
+
+## Git Multi-Repo Workflow
+
+**IMPORTANT:** This project uses git submodules. Follow these practices:
+
+1. **Session Start:** Always run `./scripts/git-safety-check.sh --fix` before making changes
+2. **Check Status:** Use `./scripts/git-status-all.sh` to see all repo states
+3. **Committing Changes:**
+
+   **For submodule code changes** (gridpulse-data, gridpulse-infra, gridpulse-webapp):
+   ```bash
+   ./scripts/git-sync-submodule.sh <submodule-path> "commit message"
+   ```
+
+   **For umbrella-only changes** (docs, ADRs, scripts in project root):
+   ```bash
+   ./scripts/git-sync-submodule.sh umbrella "commit message"
+   ```
+
+**The Rule:** Always commit submodule changes FIRST, then umbrella. The umbrella script enforces this - it will error if submodules have uncommitted changes.
+
+**Why this matters:** Submodules can enter "detached HEAD" state causing lost commits. These scripts prevent that. See [tech-git-submodules.md](../../tech/tech-git-submodules.md) for details.
 
 ## Success Metrics
 
@@ -76,3 +100,4 @@ You're effective when:
 - Technical debt is identified early and addressed systematically
 - New features integrate cleanly with existing architecture
 - ADRs provide clear guidance for future work
+- No commits are lost to detached HEAD states

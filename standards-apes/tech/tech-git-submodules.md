@@ -346,6 +346,37 @@ git push
 echo "Project submodules updated!"
 ```
 
+## Safety Scripts (Recommended)
+
+GridPulse provides helper scripts to prevent common submodule issues:
+
+### git-status-all.sh - Status Dashboard
+Shows comprehensive status of umbrella + all submodules with color-coded warnings.
+
+```bash
+./scripts/git-status-all.sh
+```
+
+### git-safety-check.sh - Prevent Detached HEAD
+Validates all repos are on branches, warns about detached HEAD states.
+
+```bash
+# Check status
+./scripts/git-safety-check.sh
+
+# Auto-fix by checking out branches
+./scripts/git-safety-check.sh --fix
+```
+
+### git-sync-submodule.sh - Safe Commit & Sync
+Automates the full workflow: commit submodule → push → update umbrella → push umbrella.
+
+```bash
+./scripts/git-sync-submodule.sh gridpulse-data "feat: Add timezone handling"
+```
+
+**Why use this?** Prevents the most common cause of lost work - forgetting to update umbrella reference after submodule commits.
+
 ## Quick Reference Commands
 
 ```bash

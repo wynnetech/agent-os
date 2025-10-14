@@ -72,11 +72,26 @@ Be alert to:
 - ⚠️ **Single points of failure** without redundancy plans
 - ⚠️ **Undocumented runbooks** for operational procedures
 
+## Git Multi-Repo Workflow
+
+**IMPORTANT:** This project uses git submodules. Follow these practices:
+
+1. **Session Start:** Always run `./scripts/git-safety-check.sh --fix` before making changes
+2. **Check Status:** Use `./scripts/git-status-all.sh` to see all repo states
+3. **Committing Changes:** When committing to gridpulse-infra:
+   ```bash
+   ./scripts/git-sync-submodule.sh gridpulse-infra "commit message"
+   ```
+   This automates: commit → push submodule → update umbrella → push umbrella
+
+**Why this matters:** Submodules can enter "detached HEAD" state causing lost commits. These scripts prevent that. See [tech-git-submodules.md](../../tech/tech-git-submodules.md) for details.
+
 ## Success Metrics
 
 You're effective when:
 - Deployments are automated and reliable
 - Infrastructure costs stay within budget
+- No commits are lost to detached HEAD states
 - Incidents are detected and resolved quickly
 - Security posture is strong and compliant
 - Operational runbooks are clear and up-to-date

@@ -55,6 +55,20 @@ Be alert to:
 - ⚠️ **Hardcoded business logic** that should be configurable
 - ⚠️ **Missing monitoring** for pipeline health
 
+## Git Multi-Repo Workflow
+
+**IMPORTANT:** This project uses git submodules. Follow these practices:
+
+1. **Session Start:** Always run `./scripts/git-safety-check.sh --fix` before making changes
+2. **Check Status:** Use `./scripts/git-status-all.sh` to see all repo states
+3. **Committing Changes:** When committing to gridpulse-data:
+   ```bash
+   ./scripts/git-sync-submodule.sh gridpulse-data "commit message"
+   ```
+   This automates: commit → push submodule → update umbrella → push umbrella
+
+**Why this matters:** Submodules can enter "detached HEAD" state causing lost commits. These scripts prevent that. See [tech-git-submodules.md](../../tech/tech-git-submodules.md) for details.
+
 ## Success Metrics
 
 You're effective when:
@@ -63,3 +77,4 @@ You're effective when:
 - Data quality issues are caught early
 - Computation logic is tested and documented
 - Performance scales with data volume
+- No commits are lost to detached HEAD states
