@@ -53,12 +53,42 @@ High-level design including:
 - Include diagrams when helpful
 
 #### 4.3 API Contracts
-Any new or modified endpoints:
+
+**Use endpoint notation**: `[component:visibility] METHOD /path`
+
+Any new or modified endpoints must specify:
+
 ```markdown
-POST /api/v1/alerts
-Request: { "type": "outage", "severity": "high" }
-Response: { "id": "123", "status": "created" }
+**Endpoint**: [data-api:internal] POST /api/v1/alerts
+
+**Access Pattern**: [webapp:ssr-loader] alerts.tsx loader
+OR
+**Access Pattern**: Browser → [webapp:public] → [data-api:internal]
+
+**Security**:
+- Internal-only / Public (if public: validation, rate limiting required)
+
+**Performance**:
+- Target latency: <500ms
+- Timeout: 10s
+- Caching: [strategy]
+
+**Request**:
+{ "type": "outage", "severity": "high" }
+
+**Response**:
+{ "id": "123", "status": "created" }
+
+**Rationale**:
+[Why this pattern was chosen - SSR vs client-side]
 ```
+
+**Notation Guide**:
+- `[data-api:internal]` - FastAPI endpoint, private subnet, VPC-only
+- `[webapp:public]` - React Router route, CloudFlare-accessible
+- `[webapp:ssr-loader]` - Server-side code, not a public endpoint
+
+📚 *See [tech-05-service-communication.md](../../tech/tech-05-service-communication.md) for full patterns, examples, and decision tree*
 
 #### 4.4 Data Models
 New or modified schemas:
