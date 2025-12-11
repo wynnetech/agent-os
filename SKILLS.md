@@ -25,6 +25,7 @@ These Skills are synced from `apes-framework/skills/` to projects via `apes-sync
 | `apes-sync` | "sync skills", framework sync | Skill synchronization commands |
 | `apes-git-workflow` | git commits, submodules | Multi-repo git workflow |
 | `apes-service-communication` | API contracts, SSR vs client-side, endpoint notation | Multi-tier service patterns |
+| `apes-skill-authoring` | "create a skill", "new skill", "skill template" | Skill creation guide, best practices |
 | `apes-onboarding` | "what is APES", "explain APES", bootstrap | Framework education, project setup |
 
 ## Project Skills
@@ -59,19 +60,26 @@ description: Terraform infrastructure patterns. Use when editing .tf files or di
 
 ## Creating New Skills
 
-### Framework Skill (shared across projects)
+For detailed guidance, use the **apes-skill-authoring** Skill (say "create a skill" to activate it).
 
+### Quick Reference
+
+**Framework Skill** (shared across projects):
 1. Create in `apes-framework/skills/[skill-name]/SKILL.md`
 2. Add YAML frontmatter with `description`
 3. Add self-announcement instruction
 4. Sync to projects via `apes-sync`
 
-### Project Skill (project-specific)
-
+**Project Skill** (project-specific):
 1. Create in `.claude/skills/[skill-name]/SKILL.md`
 2. Add YAML frontmatter with `description`
 3. Add self-announcement instruction
 4. Do NOT sync to framework
+
+**Validate your Skill:**
+```bash
+python apes-framework/skills/apes-skill-authoring/scripts/validate_skill.py path/to/skill
+```
 
 ### Skill Template
 
