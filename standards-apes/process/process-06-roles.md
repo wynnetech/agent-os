@@ -29,10 +29,10 @@ All developers follow the same initial process:
 - Frontend feature development and user interactions
 
 **Key Documentation:**
-- `{product}-docs/standards/tech/tech-03-react-router.md` - React Router v7 patterns
 - `{product}-docs/standards/development/` - Coding standards and specifications
 - `{product}-docs/product/prd/` - Product requirements and features
 - `{product}-webapp/docs/specs/` - Technical implementation specifications
+- Skills: `apes-react-router` auto-activates when editing routes/loaders
 
 **Technologies:**
 - TypeScript, React, React Router v7
@@ -91,10 +91,9 @@ All developers follow the same initial process:
 - Monitoring, logging, and alerting systems
 
 **Key Documentation:**
-- `{product}-docs/standards/tech/tech-01-terraform.md` - Infrastructure as code standards
-- `{product}-docs/standards/tech/tech-02-aws.md` - AWS service guidelines
 - `{product}-docs/product/devops/` - Deployment and operations procedures
 - `{product}-infra/docs/specs/` - Infrastructure specifications
+- Skills: `apes-terraform`, `apes-aws` auto-activate when editing infrastructure files
 
 **Technologies:**
 - Terraform, AWS CLI
@@ -125,10 +124,10 @@ All developers follow the same initial process:
 **Key Documentation:**
 - `{product}-docs/product/architecture/` - Architecture documentation (all files)
 - `{product}-docs/product/adr/` - Architecture Decision Records
-- `{product}-docs/standards/tech/` - Technology standards across stack
 - `apes-framework/framework/` - Framework meta-documentation
 - Module `docs/specs/` and `docs/status.md` files - All modules
 - All mission-lite.md files from component modules
+- Skills: All `apes-*` Skills provide technology standards (auto-activate based on context)
 
 **Technologies:**
 - Cross-stack: Understanding of all technologies used (React Router, Python/FastAPI, Terraform, AWS)

@@ -26,6 +26,25 @@ APES extends agent-os with umbrella architecture support, enabling multi-repo mi
 
 **Shared**: Microservices architecture, PostgreSQL, umbrella + git submodules
 
+## Skills-First Architecture
+
+APES uses Claude Code Skills for context-aware knowledge delivery:
+
+```
+Roles = Perspective (what to care about, how to make tradeoffs)
+Skills = Knowledge (technical patterns, domain expertise, workflows)
+```
+
+**How it works:**
+- Roles are loaded explicitly via `/start-working [role]`
+- Skills auto-activate based on conversation context
+- No upfront standards loading required
+
+**Framework Skills** (`apes-*`): Synced from `apes-framework/skills/` to projects
+**Project Skills** (`[project]-*`): Stay local, never synced upstream
+
+See [SKILLS.md](../SKILLS.md) for full inventory and documentation.
+
 ## Quick Navigation
 
 **Framework Structure**:
@@ -36,6 +55,7 @@ APES extends agent-os with umbrella architecture support, enabling multi-repo mi
 - [generalization-principles.md](./generalization-principles.md) - Framework vs project
 - [upstream-sync.md](./upstream-sync.md) - agent-os merge strategy
 - [instantiation-guide.md](./instantiation-guide.md) - Create new APES project (coming soon)
+- [SKILLS.md](../SKILLS.md) - Skills inventory and creation guide
 
 **Standards** (`../standards-apes/`):
 - Development: Spec, user story, task, ADR, architecture, documentation

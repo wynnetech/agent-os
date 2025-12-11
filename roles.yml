@@ -1,3 +1,14 @@
+# DEPRECATED: This file is no longer used.
+# Role loading is now handled by:
+#   - .claude/commands/start-working.md (role context loading)
+#   - .apes/roles/boundaries.yml (role boundaries)
+#   - .claude/skills/apes-* (technical knowledge via Skills)
+#
+# The jit_standards approach has been replaced by Skills that auto-activate
+# based on conversation context.
+#
+# Original content kept for reference:
+# ---
 # Role Definitions for Umbrella Architecture
 # Used by start-working.md for conditional context loading
 

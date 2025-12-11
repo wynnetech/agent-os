@@ -19,10 +19,15 @@ Quick reference for APES development standards. Load full standards JIT as neede
 
 ## Technology Stack
 
-- **React Router** - Frontend routing (JIT: `standards-apes/tech/tech-03-react-router.md`)
-- **Terraform** - Infrastructure as code (JIT: `standards-apes/tech/tech-01-terraform.md`)
-- **AWS** - Cloud infrastructure (JIT: `standards-apes/tech/tech-02-aws.md`)
-- **Git Submodules** - Multi-repo management (JIT: `standards-apes/tech/tech-git-submodules.md`)
+Technical patterns are delivered via **Skills** that auto-activate based on context:
+
+- **React Router** - `apes-react-router` Skill (activates when editing routes/loaders)
+- **Terraform** - `apes-terraform` Skill (activates when editing .tf files)
+- **AWS** - `apes-aws` Skill (activates when discussing infrastructure)
+- **FastAPI** - `apes-fastapi` Skill (activates when editing Python APIs)
+- **Git Submodules** - `apes-git-workflow` Skill (activates when committing)
+
+Use `show skills` to see which Skills are active.
 
 ## Process Workflows
 

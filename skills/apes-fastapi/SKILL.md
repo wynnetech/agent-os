@@ -1,14 +1,12 @@
-# Tech Standard: Python FastAPI
+---
+description: Python FastAPI patterns for data services and REST APIs. Use when working with FastAPI routes, Pydantic models, SQLAlchemy Core queries, async Python, or building data/analytics APIs.
+---
+
+> **When using this Skill, start your response with:** 📚 Using skill: apes-fastapi
+
+# Python FastAPI Patterns
 
 How to structure and build FastAPI services in APES data modules.
-
-## Overview
-
-All data services use **Python 3.11+** with **FastAPI** for:
-- RESTful APIs
-- Data retrieval services
-- Analytics/computation services
-- Internal microservice communication
 
 ## Project Structure
 
@@ -38,15 +36,13 @@ All data services use **Python 3.11+** with **FastAPI** for:
 └── README.md
 ```
 
-## Application Structure
+## Application Setup
 
-### Main App (`src/api/main.py`)
-
+### Main App Pattern
 ```python
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-import uvicorn
 
 from .routes import data, analytics
 from ..shared.database import init_db, close_db
@@ -69,7 +65,7 @@ app = FastAPI(
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://{product}.example.com"],  # Configure per environment
+    allow_origins=["https://{product}.example.com"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -83,20 +79,18 @@ app.include_router(analytics.router, prefix="/api/v1/analytics", tags=["analytic
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}
-
-if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
 
-### Route Handlers (`src/api/routes/data.py`)
+## Route Patterns
 
+### Route Handler with Dependencies
 ```python
 from fastapi import APIRouter, Depends, HTTPException, Query
-from typing import List, Optional
+from typing import Optional
 from datetime import datetime
 
 from ...shared.database import get_db_session
-from ...shared.models import DataPoint, DataResponse
+from ...shared.models import DataResponse
 
 router = APIRouter()
 
@@ -109,13 +103,8 @@ async def get_timeseries(
 ):
     """
     Retrieve timeseries data for the specified date range.
-
-    - **start_date**: Start of date range (inclusive)
-    - **end_date**: End of date range (inclusive)
-    - **region**: Optional region filter
     """
     try:
-        # Query data using SQLAlchemy Core
         from sqlalchemy import select, and_
         from ...shared.models import timeseries_table
 
@@ -132,27 +121,13 @@ async def get_timeseries(
         result = await db.execute(query)
         rows = result.fetchall()
 
-        data_points = [
-            DataPoint(
-                timestamp=row.timestamp,
-                value=row.value,
-                region=row.region
-            )
-            for row in rows
-        ]
-
-        return DataResponse(
-            data=data_points,
-            count=len(data_points),
-            start_date=start_date,
-            end_date=end_date
-        )
+        return DataResponse(data=rows, count=len(rows))
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 ```
 
-### Pydantic Models (`src/shared/models.py`)
+## Pydantic Models
 
 ```python
 from pydantic import BaseModel, Field
@@ -177,17 +152,23 @@ class DataResponse(BaseModel):
 
 class AnalyticsRequest(BaseModel):
     """Request for analytics computation."""
-    metric: str = Field(..., description="Metric to compute (mean, sum, etc.)")
+    metric: str = Field(..., description="Metric to compute")
     start_date: datetime
     end_date: datetime
     region: Optional[str] = None
 ```
 
-## Database Integration
+## Database Integration (SQLAlchemy Core)
 
-### SQLAlchemy Core (Not ORM)
+Use SQLAlchemy Core for data services (ORM in webapp only).
 
-Use SQLAlchemy Core for data services (ORM in webapp only):
+### Schema Separation Pattern
+
+APES uses separate PostgreSQL schemas to isolate concerns:
+- **`public` schema** - Webapp tables (Prisma ORM)
+- **`data` schema** - Data service tables (SQLAlchemy Core)
+
+This prevents naming conflicts and makes ownership clear.
 
 ```python
 # src/shared/database.py
@@ -199,7 +180,8 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 engine = create_async_engine(DATABASE_URL, echo=True)
 async_session_maker = async_sessionmaker(engine, expire_on_commit=False)
 
-metadata = MetaData(schema="data")  # Schema separation
+# IMPORTANT: Always specify schema="data" for data service tables
+metadata = MetaData(schema="data")
 
 # Define tables using Core
 timeseries_table = Table(
@@ -213,10 +195,7 @@ timeseries_table = Table(
 
 async def init_db():
     """Initialize database connection pool."""
-    async with engine.begin() as conn:
-        # Create tables if needed (migrations handled separately)
-        # await conn.run_sync(metadata.create_all)
-        pass
+    pass  # Tables created via migrations
 
 async def close_db():
     """Close database connections."""
@@ -228,50 +207,16 @@ async def get_db_session() -> AsyncSession:
         yield session
 ```
 
-See: `standards-apes/tech/tech-sqlalchemy-core.md` and `standards-apes/tech/tech-postgresql.md`
-
-## Dependencies
-
-### requirements.txt
-
-```txt
-# FastAPI and server
-fastapi==0.109.0
-uvicorn[standard]==0.27.0
-pydantic==2.5.0
-pydantic-settings==2.1.0
-
-# Database
-sqlalchemy[asyncio]==2.0.25
-asyncpg==0.29.0  # PostgreSQL async driver
-
-# HTTP client (for external APIs)
-httpx==0.26.0
-
-# Data processing
-pandas==2.1.4
-numpy==1.26.3
-
-# Testing
-pytest==7.4.3
-pytest-asyncio==0.23.3
-httpx==0.26.0  # For TestClient
-```
-
 ## Configuration
 
-### Environment Variables
-
+### Environment Variables with Pydantic Settings
 ```python
-# src/shared/config.py
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     database_url: str
     environment: str = "development"
     log_level: str = "INFO"
-
-    # External API credentials
     external_api_key: str | None = None
 
     class Config:
@@ -280,10 +225,7 @@ class Settings(BaseSettings):
 settings = Settings()
 ```
 
-### Loading Secrets
-
-Use AWS Secrets Manager in production (see `standards-apes/security/secrets-management.md`):
-
+### AWS Secrets Manager (Production)
 ```python
 import boto3
 import json
@@ -293,16 +235,9 @@ def load_secret(secret_name: str) -> dict:
     client = boto3.client('secretsmanager', region_name='us-east-1')
     response = client.get_secret_value(SecretId=secret_name)
     return json.loads(response['SecretString'])
-
-# In production
-if settings.environment == "production":
-    secrets = load_secret("{product}-prod/api-keys")
-    settings.external_api_key = secrets['external_api_key']
 ```
 
 ## Error Handling
-
-### Custom Exception Handlers
 
 ```python
 from fastapi import Request, status
@@ -311,18 +246,13 @@ from fastapi.exceptions import RequestValidationError
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    """Handle validation errors with detailed messages."""
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        content={
-            "detail": exc.errors(),
-            "body": exc.body
-        }
+        content={"detail": exc.errors(), "body": exc.body}
     )
 
 @app.exception_handler(Exception)
 async def general_exception_handler(request: Request, exc: Exception):
-    """Catch-all exception handler."""
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={"detail": "Internal server error"}
@@ -331,20 +261,8 @@ async def general_exception_handler(request: Request, exc: Exception):
 
 ## Testing
 
-### Test Structure
-
-```
-{product}-data/
-└── tests/
-    ├── conftest.py
-    ├── test_routes_data.py
-    └── test_analytics.py
-```
-
 ### Async Tests with TestClient
-
 ```python
-# tests/test_routes_data.py
 import pytest
 from httpx import AsyncClient
 from src.api.main import app
@@ -363,19 +281,15 @@ async def test_get_timeseries():
         assert response.status_code == 200
         data = response.json()
         assert "data" in data
-        assert data["count"] >= 0
 ```
 
 ### Test Database Fixtures
-
 ```python
-# tests/conftest.py
 import pytest
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
 @pytest.fixture
 async def test_db():
-    """Create test database session."""
     engine = create_async_engine("postgresql+asyncpg://user:pass@localhost/test_db")
     async_session_maker = async_sessionmaker(engine, expire_on_commit=False)
 
@@ -385,41 +299,34 @@ async def test_db():
     await engine.dispose()
 ```
 
-## API Documentation
+## Dependencies
 
-FastAPI auto-generates OpenAPI docs:
+```txt
+# FastAPI and server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
 
-- **Swagger UI**: `http://localhost:8000/docs`
-- **ReDoc**: `http://localhost:8000/redoc`
-- **OpenAPI JSON**: `http://localhost:8000/openapi.json`
+# Database
+sqlalchemy[asyncio]==2.0.25
+asyncpg==0.29.0
 
-Customize with docstrings and Pydantic models.
+# HTTP client
+httpx==0.26.0
 
-## Running Locally
+# Data processing
+pandas==2.1.4
+numpy==1.26.3
 
-```bash
-cd {product}-data
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run with auto-reload
-uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
-
-# Run with custom workers (production)
-uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --workers 4
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.23.3
 ```
-
-## Deployment
-
-See `standards-apes/tech/tech-docker.md` for containerization and `standards-apes/tech/tech-02-aws.md` for ECS deployment.
 
 ## Performance
 
-### Async Database Queries
-
-Always use async/await with asyncpg:
-
+### Always Use Async
 ```python
 # Good: async
 result = await db.execute(query)
@@ -429,21 +336,36 @@ result = db.execute(query)  # Don't do this
 ```
 
 ### Connection Pooling
-
-SQLAlchemy async engine handles connection pooling automatically:
-
 ```python
 engine = create_async_engine(
     DATABASE_URL,
-    pool_size=20,          # Max connections in pool
-    max_overflow=10,       # Additional connections if pool full
-    pool_pre_ping=True,    # Verify connections before use
+    pool_size=20,
+    max_overflow=10,
+    pool_pre_ping=True,
 )
 ```
 
-## References
+## Running Locally
 
-- FastAPI docs: https://fastapi.tiangolo.com/
-- SQLAlchemy async: https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html
-- Pydantic v2: https://docs.pydantic.dev/latest/
-- Uvicorn: https://www.uvicorn.org/
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run with auto-reload
+uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
+
+# Production with workers
+uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --workers 4
+```
+
+## API Documentation
+
+FastAPI auto-generates OpenAPI docs:
+- **Swagger UI**: `http://localhost:8000/docs`
+- **ReDoc**: `http://localhost:8000/redoc`
+- **OpenAPI JSON**: `http://localhost:8000/openapi.json`
+
+## Related Skills
+
+- **apes-aws** - AWS deployment patterns
+- **apes-terraform** - Infrastructure patterns
