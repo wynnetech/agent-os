@@ -73,7 +73,7 @@ APES supports two web framework stacks with shared microservices foundation.
 
 **Document in ADR**:
 - Stack choice = architecture decision
-- Create ADR in umbrella project: `docs/adr/YYYY-MM-DD-product-adr-web-framework-choice.md`
+- Create ADR in umbrella project: `.apes/2-design/adr/YYYY-MM-DD-product-adr-web-framework-choice.md`
 - Explain why chosen stack fits product requirements
 
 **Consider**:

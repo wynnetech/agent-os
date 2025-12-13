@@ -33,19 +33,23 @@ APES provides:
 ```
 your-project/                    # Umbrella repo
 ├── .apes/                       # Project-level APES config
-│   ├── product/
-│   │   ├── mission.md          # Full product mission
-│   │   ├── mission-lite.md     # Condensed mission (loaded by roles)
-│   │   └── roadmap.md          # Product roadmap
-│   ├── epics/                   # Cross-component features
-│   │   └── YYYY-MM-DD-epic-name/
-│   │       └── epic.md
-│   ├── specs/                   # Specifications
-│   │   └── YYYY-MM-DD-spec-name/
-│   │       ├── spec.md
-│   │       └── spec-lite.md
+│   ├── 1-define/               # WHY we're building
+│   │   ├── mission.md          # Problem, mission, value prop
+│   │   ├── features.md         # Feature definitions
+│   │   └── personas/           # User personas
+│   ├── 2-design/               # WHAT we're building
+│   │   ├── roadmap.md          # Phases and priorities
+│   │   ├── epics/              # Cross-component features
+│   │   ├── adr/                # Architecture Decision Records
+│   │   └── architecture/       # Architecture documentation
+│   ├── 3-build/                # HOW we're building
+│   │   └── guides/             # Developer guides
+│   ├── 4-operate/              # KEEPING it running
+│   │   ├── incidents/          # Incident reports
+│   │   └── runbooks/           # Operational runbooks
+│   ├── research/               # Research artifacts
 │   └── roles/
-│       └── boundaries.yml       # Role file/decision boundaries
+│       └── boundaries.yml      # Role file/decision boundaries
 │
 ├── .claude/                     # Claude Code config
 │   ├── commands/                # Slash commands
@@ -68,8 +72,7 @@ your-project/                    # Umbrella repo
 ├── [project]-infra/             # Infrastructure submodule
 │
 ├── docs/
-│   ├── adr/                    # Architecture Decision Records
-│   └── architecture/           # Architecture documentation
+│   └── marketing/              # Marketing materials (external-facing)
 │
 └── scripts/
     ├── setup-developer.sh      # Role-based setup
@@ -144,10 +147,20 @@ git submodule add https://github.com/your-org/apes-framework.git apes-framework
 
 ### Step 3: Create Initial Structure
 ```bash
-# Create directories
-mkdir -p .apes/product .apes/epics .apes/specs .apes/roles
+# Create APES lifecycle directories
+mkdir -p .apes/1-define/personas
+mkdir -p .apes/2-design/epics .apes/2-design/adr .apes/2-design/architecture
+mkdir -p .apes/3-build/guides
+mkdir -p .apes/4-operate/incidents .apes/4-operate/runbooks
+mkdir -p .apes/research .apes/roles
+
+# Create Claude Code directories
 mkdir -p .claude/commands .claude/skills
-mkdir -p docs/adr docs/architecture
+
+# Create docs (external-facing only)
+mkdir -p docs/marketing
+
+# Create scripts
 mkdir -p scripts
 
 # Copy setup script
@@ -165,13 +178,18 @@ cp -r apes-framework/skills/apes-* .claude/skills/
 
 ### Step 5: Create Project Config Files
 
-**`.apes/product/mission-lite.md`:**
+**`.apes/1-define/mission.md`:**
 ```markdown
 # [Project Name]
+
+## Problem Statement
+What problem are we solving?
+
+## Mission
 One-line description of what this project does.
 
-## Core Value
-Why this project exists.
+## Value Proposition
+Why this project exists and the value it provides.
 ```
 
 **`.apes/roles/boundaries.yml`:**
@@ -231,9 +249,9 @@ Test your APES understanding:
 
 **Start a role:** `/start-working [role]`
 
-**Specs location:** `.apes/specs/YYYY-MM-DD-spec-name/`
+**Specs location:** Module `.apes/specs/YYYY-MM-DD-spec-name/` (specs live in modules, not umbrella)
 
-**Roadmap:** `.apes/product/roadmap.md`
+**Roadmap:** `.apes/2-design/roadmap.md`
 
 **Role boundaries:** `.apes/roles/boundaries.yml`
 

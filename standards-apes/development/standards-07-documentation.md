@@ -148,7 +148,7 @@ INFRA-008-cloudflare-tunnel.md
 ```
 
 **Location:**
-- Project-wide: `docs/architecture/` (umbrella repo)
+- Project-wide: `.apes/2-design/architecture/` (umbrella repo)
 - Component-specific: `{module}/docs/architecture/`
 
 **Why:**
@@ -189,7 +189,7 @@ adr-001-use-postgresql-for-persistence.md
 ```
 
 **Location:**
-- Project-wide: `docs/adr/` (umbrella repo)
+- Project-wide: `.apes/2-design/adr/` (umbrella repo)
 - Component-specific: `{module}/docs/adr/`
 
 **Why:**

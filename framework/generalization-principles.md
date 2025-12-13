@@ -112,7 +112,7 @@ Mark clearly as "Example:" so users understand it's illustrative, not prescripti
 **WHY goes in umbrella ADRs**:
 
 ```markdown
-# docs/adr/YYYY-MM-DD-product-adr-react-router-choice.md
+# .apes/2-design/adr/YYYY-MM-DD-product-adr-react-router-choice.md
 
 Context: We needed SSR + client routing...
 Decision: React Router 7...

@@ -17,11 +17,14 @@ These Skills are synced from `apes-framework/skills/` to projects via `apes-sync
 
 | Skill | Activates On | Purpose |
 |-------|-------------|---------|
+| `apes-define` | "what problem", "define mission", "requirements", "persona" | DEFINE phase: problem discovery, mission, personas |
+| `apes-design` | "create epic", "plan feature", "roadmap", "prioritize", "ADR" | DESIGN phase: epics, features, roadmap, ADRs |
+| `apes-spec` | "create spec", spec discussions | BUILD phase: spec writing standards, EARS format |
+| `apes-status` | "project status", "update status", "sync status", "incident" | STATUS phase: status tracking, incidents |
 | `apes-terraform` | `.tf` files, Terraform discussions | IaC patterns, AWS ECS deployment |
 | `apes-aws` | AWS services, infrastructure costs | AWS best practices, cost optimization |
 | `apes-react-router` | React Router routes, loaders, actions | React Router v7 patterns, Prisma |
 | `apes-fastapi` | FastAPI routes, Python APIs | FastAPI patterns, SQLAlchemy Core |
-| `apes-spec` | "create spec", spec discussions | Spec writing standards, EARS format |
 | `apes-sync` | "sync skills", framework sync | Skill synchronization commands |
 | `apes-git-workflow` | git commits, submodules | Multi-repo git workflow |
 | `apes-service-communication` | API contracts, SSR vs client-side, endpoint notation | Multi-tier service patterns |
@@ -125,5 +128,5 @@ This activates `debug-skills` which forces verbose announcements for all subsequ
 ## References
 
 - [Claude Code Skills Documentation](https://docs.anthropic.com/en/docs/claude-code/skills)
-- [ADR: Skills-First Evolution](../docs/adr/2025-12-10-product-adr-apes-skills-first-evolution.md)
+- [ADR: Skills-First Evolution](../.apes/2-design/adr/2025-12-10-product-adr-apes-skills-first-evolution.md)
 - [Implementation Spec](../.apes/specs/2025-12-10-spec-apes-skills-migration/spec.md)

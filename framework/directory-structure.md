@@ -213,7 +213,8 @@ apes-framework/
 **Documentation**:
 - Framework meta: `apes-framework/framework/`
 - Standards: `apes-framework/standards-apes/`
-- Product arch: `{umbrella}/docs/architecture/`
+- Product arch: `{umbrella}/.apes/2-design/architecture/`
+- Product ADRs: `{umbrella}/.apes/2-design/adr/`
 - Module docs: `{module}/docs/`
 
 **Runtime resources**:

@@ -126,7 +126,7 @@ Specific implementation checklist:
 
 ### 7. Architecture & Design Decisions
 
-> **Note on Document Migration**: Initially, architecture decisions and ADRs may be documented within individual specs. However, as these decisions often apply to the broader project, they should migrate to `docs/architecture/` and `docs/adr/` respectively when they become part of the overall project architecture. This ensures consistency and reusability across the codebase.
+> **Note on Document Migration**: Initially, architecture decisions and ADRs may be documented within individual specs. However, as these decisions often apply to the broader project, they should migrate to `.apes/2-design/architecture/` and `.apes/2-design/adr/` respectively when they become part of the overall project architecture. This ensures consistency and reusability across the codebase.
 
 #### Related ADRs
 List Architecture Decision Records that impact this spec:

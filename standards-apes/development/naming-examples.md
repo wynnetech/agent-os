@@ -42,7 +42,7 @@ yyyy-mm-dd-[component-]doctype-kebab-name[.md|/]
 ```
 
 **Location:**
-- Project-wide: `docs/adr/`
+- Project-wide: `.apes/2-design/adr/`
 - Component-specific: `{module}/docs/adr/`
 
 ### Architecture Documents
@@ -72,7 +72,7 @@ yyyy-mm-dd-[component-]doctype-kebab-name[.md|/]
 ```
 
 **Location:**
-- Project-wide: `docs/architecture/`
+- Project-wide: `.apes/2-design/architecture/`
 - Component-specific: `{module}/docs/architecture/`
 
 ### Specifications
@@ -312,10 +312,10 @@ INFRA-008-cloudflare-tunnel.md
 
 | Doc Type | Format | Component Prefix? | File/Dir | Location |
 |----------|--------|-------------------|----------|----------|
-| ADR | `yyyy-mm-dd-component-adr-name.md` | ✅ Yes | File | `docs/adr/` or `{module}/docs/adr/` |
-| Architecture | `yyyy-mm-dd-component-arch-name.md` | ✅ Yes | File | `docs/architecture/` or `{module}/docs/architecture/` |
+| ADR | `yyyy-mm-dd-component-adr-name.md` | ✅ Yes | File | `.apes/2-design/adr/` or `{module}/docs/adr/` |
+| Architecture | `yyyy-mm-dd-component-arch-name.md` | ✅ Yes | File | `.apes/2-design/architecture/` or `{module}/docs/architecture/` |
 | Spec | `yyyy-mm-dd-spec-name/` | ❌ No | Directory | `{module}/.apes/specs/` |
-| Epic | `yyyy-mm-dd-epic-name/` | ❌ No | Directory | `.apes/epics/` |
+| Epic | `yyyy-mm-dd-epic-name/` | ❌ No | Directory | `.apes/2-design/epics/` |
 | Research | `yyyy-mm-dd-research-name[.md\|/]` | ❌ No | File or Dir | `{module}/docs/research/` |
 
 ## Related Documents

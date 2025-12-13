@@ -134,17 +134,17 @@ Execute the existing setup-developer.sh script to initialize role-specific submo
 
   **For full-stack:**
   ```bash
-  git submodule update --init gridpulse-webapp gridpulse-docs
+  git submodule update --init gridpulse-webapp apes-framework
   ```
 
   **For data-engineer:**
   ```bash
-  git submodule update --init gridpulse-data gridpulse-docs
+  git submodule update --init gridpulse-data apes-framework
   ```
 
   **For devops:**
   ```bash
-  git submodule update --init gridpulse-infra gridpulse-docs
+  git submodule update --init gridpulse-infra apes-framework
   ```
 
   **For product-owner:**
